@@ -1,0 +1,41 @@
+{
+    "put": {
+        "summary": "Update an existing deal",
+        "tags": ["Deal"],
+        "operationId": "updateDeal",
+        "parameters": [
+            {
+                "in": "path",
+                "name": "id",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": true,
+                "description": "The ID of the deal to update"
+            }
+        ],
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": { "$ref": "?schema=dealUpdateRequest" }
+                }
+            }
+        },
+        "responses": {
+            "200": {
+                "description": "Deal updated successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                { "$ref": "?schema=status200" },
+                                { "properties": { "result": { "$ref": "?schema=deal" } } }
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

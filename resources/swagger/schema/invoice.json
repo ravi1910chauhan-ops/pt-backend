@@ -1,0 +1,95 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "buyer": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "createdBy": {
+            "type": "object",
+            "properties": {
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "total": {
+            "type": "number"
+        },
+        "itemsCount": {
+            "type": "integer"
+        },
+        "itemsQuantity": {
+            "type": "integer"
+        },
+        "warehouse": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "warehouseId": {
+                    "type": "string"
+                }
+            }
+        },
+        "trackingNumbers": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=invoiceTrackingNumber"
+            }
+        },
+        "items": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=invoiceItem"
+            }
+        },
+        "status": {
+            "type": "integer"
+        },
+        "notes": {
+            "type": "string"
+        },
+        "sellercloudNumber": {
+            "type": "string"
+        },
+        "dueDate": {
+            "type": "integer"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

@@ -1,0 +1,76 @@
+{
+    "delete": {
+        "summary": "Invoice tracking delete",
+        "tags": [
+            "Invoice Tracking"
+        ],
+        "operationId": "invoiceTrackingDelete",
+        "parameters": [
+            {
+                "in": "path",
+                "name": "id",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": true,
+                "description": "Invoice tracking number id"
+            }
+        ],
+        "responses": {
+            "204": {
+                "description": "No content",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status204"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status404"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

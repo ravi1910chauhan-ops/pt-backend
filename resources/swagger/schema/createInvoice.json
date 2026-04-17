@@ -1,0 +1,54 @@
+{
+    "type": "object",
+    "properties": {
+        "status": {
+            "type": "integer",
+            "description": "1 - Sales order, 2 - Reserved, 3 - Shipping, 4 - Complete"
+        },
+        "dueDate": {
+            "type": "integer"
+        },
+        "warehouseId": {
+            "type": "integer",
+            "description": "Internal system warehouse id, always required"
+        },
+        "buyerId": {
+            "type": "integer",
+            "description": "User ID with buyer role"
+        },
+        "notes": {
+            "type": "string",
+            "description": "Required if step > 4 and receipt status is unverified"
+        },
+        "trackingNumbers": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            },
+            "description": "IDs of invoice tracking numbers in system."
+        },
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "itemId": {
+                        "type": "integer"
+                    },
+                    "quantity": {
+                        "type": "integer"
+                    },
+                    "price": {
+                        "type": "number"
+                    },
+                    "serials": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,27 @@
+{
+    "allOf": [
+        {
+            "$ref": "?schema=responseModel"
+        },
+        {
+            "title": "422 Unprocessable Entity",
+            "properties": {
+                "code": {
+                    "example": "422"
+                },
+                "status": {
+                    "example": "error"
+                },
+                "message": {
+                    "example": "Unprocessable Entity"
+                },
+                "result": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "?schema=validateError"
+                    }
+                }
+            }
+        }
+    ]
+}

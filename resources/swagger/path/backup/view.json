@@ -1,0 +1,73 @@
+{
+    "get": {
+        "summary": "Backup view",
+        "tags": [
+            "Backup"
+        ],
+        "operationId": "backupView",
+        "parameters": [
+            {
+                "in": "path",
+                "name": "id",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Backup task id"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "$ref": "?schema=backupTask"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status404"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

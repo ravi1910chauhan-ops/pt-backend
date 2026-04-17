@@ -1,0 +1,402 @@
+variables:
+  MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+  MYSQL_ROOT_HOST: "%"
+  MYSQL_DATABASE: ${DB_DATABASE}
+  MYSQL_USER: ${DB_USERNAME}
+  MYSQL_PASSWORD: ${DB_PASSWORD}
+  DB_USERNAME: ${DB_USERNAME}
+  DB_PASSWORD: ${DB_PASSWORD}
+  DB_NAME: ${DB_DATABASE}
+  DB_PORT: ${DB_PORT}
+  DB_HOST: ${DB_HOST}
+
+before_script:
+  - rm -fr /var/www/html
+  - test -e /usr/local/etc/php/conf.d && cp ./dev/docker/php/conf.d/custom.ini /usr/local/etc/php/conf.d/custom.ini
+
+stages:
+  - build
+  - tests
+  - sonarqube
+  - dev
+  - test
+  - live
+  - prod
+  - archive
+
+build_vendor:
+  stage: build
+  image:
+    name: gitlab.gbksoft.net:5005/int/images/bmi-php-apache:8.0
+    entrypoint: [""]
+  artifacts:
+    untracked: true
+    paths:
+      - vendor/
+      - node_modules/
+    when: on_success
+    expire_in: 2 days
+  cache:
+    key: vendors-lib
+    paths:
+      - vendor/
+      - node_modules/
+  script:
+    - echo "===== Install dependencies ====="
+    - chmod +x ./composer-install.sh && ./composer-install.sh
+    - npm i
+  when: always
+  tags:
+    - shared-tests
+
+phpmd:
+  stage: tests
+  image:
+    name: gitlab.gbksoft.net:5005/int/images/bmi-php-apache:8.0
+    entrypoint: [""]
+  script:
+    - echo "===== Run tests ====="
+    - vendor/bin/dep tests:php_md
+  when: always
+  dependencies:
+    - build_vendor
+  tags:
+    - shared-tests
+
+phpcpd:
+  stage: tests
+  image:
+    name: gitlab.gbksoft.net:5005/int/images/bmi-php-apache:8.0
+    entrypoint: [""]
+  script:
+    - echo "===== Run tests ====="
+    - vendor/bin/dep tests:php_cpd
+  when: always
+  dependencies:
+    - build_vendor
+  tags:
+    - shared-tests
+
+phpcs:
+  stage: tests
+  image:
+    name: gitlab.gbksoft.net:5005/int/images/bmi-php-apache:8.0
+    entrypoint: [""]
+  script:
+    - echo "===== Run tests ====="
+    - vendor/bin/dep tests:php_cs
+  when: always
+  dependencies:
+    - build_vendor
+  tags:
+    - shared-tests
+
+test:
+  stage: tests
+  image:
+    name: gitlab.gbksoft.net:5005/int/images/bmi-php-apache:8.0
+    entrypoint: [""]
+  artifacts:
+    untracked: true
+    paths:
+      - tests/report
+    when: on_success
+    expire_in: 1 days
+  script:
+    - echo "===== Run tests ====="
+    - touch database/database.sqlite
+    - php artisan test
+#    - XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-clover storage/coverage.xml
+  when: always
+  before_script:
+    - cp .env.example .env
+    - php artisan key:generate
+  dependencies:
+    - build_vendor
+  tags:
+    - shared-tests
+
+sonarqube-coverage:
+  stage: sonarqube
+  when: manual
+  image:
+    name: gitlab.gbksoft.net:5005/int/images/bmi-php-apache:8.0
+    entrypoint: [""]
+  artifacts:
+    untracked: true
+    paths:
+      - tests/report
+    when: on_success
+    expire_in: 1 days
+  script:
+    - echo "===== Run tests ====="
+    - touch database/database.sqlite
+    - XDEBUG_MODE=coverage vendor/bin/phpunit --coverage-clover storage/coverage.xml
+  before_script:
+    - cp .env.example .env
+    - php artisan key:generate
+  dependencies:
+    - build_vendor
+  tags:
+    - shared-tests
+
+sonarqube-check:
+  stage: sonarqube
+  when: manual
+  image:
+    name: sonarsource/sonar-scanner-cli:latest
+    entrypoint: [""]
+  variables:
+    SONAR_USER_HOME: "${CI_PROJECT_DIR}/.sonar"  # Defines the location of the analysis task cache
+    GIT_DEPTH: "0"  # Tells git to fetch all the branches of the project, required by the analysis task
+  cache:
+    key: "${CI_JOB_NAME}"
+    paths:
+      - .sonar/cache
+  script:
+    - sonar-scanner -Dsonar.projectKey=${SONAR_KEY} -Dsonar.php.coverage.reportPaths=${SONAR_COVERAGE} -Dsonar.sourceEncoding=UTF-8
+  allow_failure: true
+  dependencies:
+    - test
+  tags:
+    - shared-tests
+
+dev:review:
+  stage: dev
+  when: manual
+  image:
+    name: gitlab.gbksoft.net:5005/int/images/bmi-php-apache:8.0
+    entrypoint: [""]
+  before_script:
+    - echo 'APP_KEY=' > .env
+    - php artisan key:generate
+  services:
+    - name: mysql:8.0
+      alias: mysql
+      command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+  variables:
+    PROXY_build_DOMAIN: dev-${MAIN_DOMAIN}
+    BUILD_URL: https://dev-${MAIN_DOMAIN}
+    APP_URL: https://dev-${MAIN_DOMAIN}
+    APP_DEBUG: 'true'
+    TELESCOPE_ENABLED: 'true'
+    APP_ENV: develop
+    PROJECT_DOMAIN: https://dev-${MAIN_DOMAIN}
+
+  script:
+    - echo "===== All services ====="
+    - cat /etc/hosts | grep '10.1.' | awk '{print $1" "$2;}'
+    - echo "===== Run SSH ====="
+    - HOSTIP=`ip addr | grep "global eth0" | awk '{print $2;}' | cut -f 1 -d "/"`
+    - echo "ssh ${GITLAB_USER_LOGIN}@${HOSTIP}"
+    - echo "SSH Password ${CI_COMMIT_SHA}"
+    - sed -ri "s/^sshlogin/${GITLAB_USER_LOGIN}/" /etc/passwd
+    - echo "${GITLAB_USER_LOGIN}:${CI_COMMIT_SHA}" | chpasswd
+    - mkdir /var/run/sshd && /usr/sbin/sshd -f /etc/ssh/sshd_config
+    - ./vendor/bin/dep gitlab:deploy
+    - php artisan optimize
+    - php artisan view:cache
+    - echo "===== Run supervisor ====="
+    - supervisord -c /var/www/html/supervisord.conf
+    - echo "===== Run apache ====="
+    - apache2-foreground
+  environment:
+    name: dev-review/$CI_PROJECT_PATH_SLUG
+    url: $BUILD_URL
+  dependencies:
+    - build_vendor
+  tags:
+    - shared-tests
+
+dev:swagger:
+  stage: dev
+  when: manual
+  image:
+    name: hub.ci.gbksoft.net:5000/pub/swagger:3
+  variables:
+    PROXY_build_HTTPS: "443:8080"
+    PROXY_build_DOMAIN: dev-swagger-ui-${MAIN_DOMAIN}
+    BUILD_URL: https://dev-swagger-ui-${MAIN_DOMAIN}
+    API_URL: "https://dev-$MAIN_DOMAIN/rest/v1/swagger/json"
+  script:
+    - echo "===== Run Swagger UI ====="
+    - echo "Swagger UI URL ${BUILD_URL}"
+    - echo "JSON URL ${API_URL}"
+    - sh /usr/share/nginx/docker-run.sh
+  environment:
+    name: dev-swagger-ui/$CI_PROJECT_PATH_SLUG
+    url: $BUILD_URL
+  tags:
+  - shared-tests
+
+test:review:
+  stage: test
+  when: manual
+  image:
+    name: gitlab.gbksoft.net:5005/int/images/bmi-php-apache:8.0
+    entrypoint: [""]
+  before_script:
+    - echo 'APP_KEY=' > .env
+    - php artisan key:generate
+  services:
+    - name: mysql:8.0
+      alias: mysql
+      command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+  variables:
+    PROXY_build_DOMAIN: test-${MAIN_DOMAIN}
+    BUILD_URL: https://test-$MAIN_DOMAIN
+    APP_URL: https://test-${MAIN_DOMAIN}
+    APP_DEBUG: 'true'
+    TELESCOPE_ENABLED: 'true'
+    APP_ENV: test
+    PROJECT_DOMAIN: https://test-${MAIN_DOMAIN}
+  script:
+    - echo "===== All services ====="
+    - cat /etc/hosts | grep '10.1.' | awk '{print $1" "$2;}'
+    - echo "===== Run SSH ====="
+    - HOSTIP=`ip addr | grep "global eth0" | awk '{print $2;}' | cut -f 1 -d "/"`
+    - echo "ssh ${GITLAB_USER_LOGIN}@${HOSTIP}"
+    - echo "SSH Password ${CI_COMMIT_SHA}"
+    - sed -ri "s/^sshlogin/${GITLAB_USER_LOGIN}/" /etc/passwd
+    - echo "${GITLAB_USER_LOGIN}:${CI_COMMIT_SHA}" | chpasswd
+    - mkdir /var/run/sshd && /usr/sbin/sshd -f /etc/ssh/sshd_config
+    - ./vendor/bin/dep gitlab:deploy
+    - php artisan optimize
+    - php artisan view:cache
+    - echo "===== Run supervisor ====="
+    - supervisord -c /var/www/html/supervisord.conf
+    - echo "===== Run apache ====="
+    - apache2-foreground
+  environment:
+    name: test-review/$CI_PROJECT_PATH_SLUG
+    url: $BUILD_URL
+  dependencies:
+    - build_vendor
+  tags:
+    - shared-tests
+
+test:swagger:
+  stage: test
+  when: manual
+  image:
+    name: hub.ci.gbksoft.net:5000/pub/swagger:3
+  variables:
+    PROXY_build_HTTPS: "443:8080"
+    PROXY_build_DOMAIN: test-swagger-ui-${MAIN_DOMAIN}
+    BUILD_URL: https://test-swagger-ui-${MAIN_DOMAIN}
+    API_URL: "https://test-$MAIN_DOMAIN/rest/v1/swagger/json"
+  script:
+  - echo "===== Run Swagger UI ====="
+  - echo "Swagger UI URL ${BUILD_URL}"
+  - echo "JSON URL ${API_URL}"
+  - sh /usr/share/nginx/docker-run.sh
+  environment:
+    name: test-swagger-ui/$CI_PROJECT_PATH_SLUG
+    url: $BUILD_URL
+  tags:
+  - shared-tests
+
+live:review:
+  stage: live
+  when: manual
+  image:
+    name: gitlab.gbksoft.net:5005/int/images/bmi-php-apache:8.0
+    entrypoint: [""]
+  before_script:
+    - echo 'APP_KEY=' > .env
+    - php artisan key:generate
+  services:
+    - name: mysql:8.0
+      alias: mysql
+      command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
+  variables:
+    PROXY_build_DOMAIN: live-${MAIN_DOMAIN}
+    BUILD_URL: https://live-$MAIN_DOMAIN
+    APP_URL: https://dev-${MAIN_DOMAIN}
+    APP_DEBUG: 'true'
+    TELESCOPE_ENABLED: 'false'
+    APP_ENV: production
+    PROJECT_DOMAIN: https://live-${MAIN_DOMAIN}
+  script:
+    - echo "===== All services ====="
+    - cat /etc/hosts | grep '10.1.' | awk '{print $1" "$2;}'
+    - composer install --no-interaction --optimize-autoloader --no-progress
+    - ./vendor/bin/dep gitlab:deploy
+    - php artisan optimize
+    - php artisan view:cache
+    - echo "===== Run supervisor ====="
+    - supervisord -c /var/www/html/supervisord.conf
+    - echo "===== Run apache ====="
+    - apache2-foreground
+  environment:
+    name: live-review/$CI_PROJECT_PATH_SLUG
+    url: $BUILD_URL
+  tags:
+    - shared-tests
+
+pointsmaker-prod:build:
+  stage: prod
+  when: manual
+  image: ${RUNNER_ECR_SRC_TAG}:docker
+  variables:
+    AWS_ACCESS_KEY_ID: ""
+    AWS_SECRET_ACCESS_KEY: ""
+    AWS_DEFAULT_REGION: "${RUNNER_AWS_DEFAULT_REGION}"
+  script:
+    - . ./.gitlab-ci/build.sh
+  dependencies:
+    - build_vendor
+  tags:
+    - pointsmaker-prod
+  only:
+    - master
+    - tags
+    - deploy
+
+pointsmaker-prod:deploy:
+  stage: prod
+  when: manual
+  image: ${RUNNER_ECR_SRC_TAG}:ecs-deploy
+  variables:
+    AWS_ACCESS_KEY_ID: ""
+    AWS_SECRET_ACCESS_KEY: ""
+    AWS_DEFAULT_REGION: "${RUNNER_AWS_DEFAULT_REGION}"
+  script:
+    - . ./.gitlab-ci/stop_supervisor.sh
+    - . ./.gitlab-ci/migrations.sh
+    - . ./.gitlab-ci/deploy.sh
+    - . ./.gitlab-ci/start_supervisor.sh
+  artifacts:
+    paths:
+      - migrations.log
+    when: always
+    expire_in: 7 days
+  dependencies: []
+  tags:
+    - pointsmaker-prod
+  only:
+    - master
+    - tags
+    - deploy
+  environment:
+    name: pointsmaker-prod
+    url: https://dealhocker.com/
+
+pointsmaker-archive:build:
+  stage: archive
+  when: manual
+  image: ${RUNNER_ECR_SRC_TAG}:docker
+  variables:
+    AWS_ACCESS_KEY_ID: ""
+    AWS_SECRET_ACCESS_KEY: ""
+    AWS_DEFAULT_REGION: "${RUNNER_AWS_DEFAULT_REGION}"
+  script:
+    - . ./.gitlab-ci/build-archive.sh
+  dependencies:
+    - build_vendor
+  tags:
+    - pointsmaker-prod
+  only:
+    - master
+    - tags
+    - deploy

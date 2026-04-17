@@ -1,0 +1,169 @@
+{
+    "get": {
+        "summary": "User list",
+        "tags": [
+            "User"
+        ],
+        "operationId": "userListndex",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            },
+            {
+              "in": "query",
+              "name": "sort",
+              "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url. By default, if sort is null, sort order is DESC",
+              "schema": {
+                "type": "string",
+                "enum": [
+                    "createdAt",
+                    "-createdAt",
+                    "userId",
+                    "-userId",
+                    "firstName",
+                    "-firstName",
+                    "role",
+                    "-role",
+                    "status",
+                    "-status",
+                    "notificationsReceiving",
+                    "-notificationsReceiving",
+                    "businessName",
+                    "-businessName"
+                ]
+              }
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "description": "Search by firstname and lastname",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "role",
+                "description": "Filter by role id. Use it like array of integers. Ex: role=1,2",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "userId",
+                "description": "Search by userId",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "wholesaler",
+                "description": "Filter by wholesaler flag",
+                "schema": {
+                    "type": "bool"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdDate",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "enabled",
+                "description": "Filter by user enabled flag",
+                "schema": {
+                    "type": "bool"
+                }
+            },
+            {
+                "in": "query",
+                "name": "withBussiness",
+                "description": "Filter by user with business flag",
+                "schema": {
+                    "type": "bool"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdByUid",
+                "description": "Filter by created by userId",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "buyer",
+                "description": "Filter by userId and role Buyer",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "state",
+                "description": "Filter by user state value",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=userProfile"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

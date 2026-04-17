@@ -1,0 +1,147 @@
+{
+    "get": {
+        "summary": "Saved reply list",
+        "tags": [
+            "Saved Reply"
+        ],
+        "operationId": "savedReplyIndex",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=savedReply"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "post": {
+        "summary": "Saved reply create",
+        "tags": [
+            "Saved Reply"
+        ],
+        "operationId": "savedReplyCreate",
+        "responses": {
+            "201": {
+                "description": "Created",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status201"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=savedReply"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "?schema=createSavedReply"
+                    }
+                }
+            }
+        }
+    }
+}

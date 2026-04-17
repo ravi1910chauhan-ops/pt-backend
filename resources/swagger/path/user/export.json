@@ -1,0 +1,71 @@
+{
+    "get": {
+        "summary": "User list export to csv",
+        "tags": [
+            "User"
+        ],
+        "operationId": "userListExport",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "search",
+                "description": "Search by firstname and lastname",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "role",
+                "description": "Filter by role id",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "userId",
+                "description": "Search by userId",
+                "schema": {
+                    "type": "integer"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=csv"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,129 @@
+{
+    "get": {
+        "summary": "Sellercloud log list",
+        "tags": [
+            "Sellercloud"
+        ],
+        "operationId": "sellercloudLogIndex",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            },
+            {
+                "in": "query",
+                "name": "sort",
+                "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "id",
+                        "-id",
+                        "status",
+                        "-status"
+                    ]
+                }
+            },
+            {
+                "in": "query",
+                "name": "entityId",
+                "description": "Filter by Entity id",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "entityType",
+                "description": "Filter by Entity type (item - 1, receipt - 2, invoice - 3, warehouse - 4)",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "itemIds",
+                "description": "Filter by item ids (array)",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "status",
+                "description": "Filter by status (error-0, success - 1, warning - 2)",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdAt",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=scLog"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

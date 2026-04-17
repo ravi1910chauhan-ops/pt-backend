@@ -1,0 +1,9 @@
+{
+    "type": "object",
+    "properties": {
+        "imageFile": {
+            "type": "file",
+            "description": "Image file"
+        },
+    }
+}

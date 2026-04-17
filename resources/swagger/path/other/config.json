@@ -1,0 +1,33 @@
+{
+    "get": {
+        "security": [],
+        "summary": "Rest application config",
+        "tags": [
+            "AnyBody"
+        ],
+        "operationId": "configIndex",
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "$ref": "?schema=config"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

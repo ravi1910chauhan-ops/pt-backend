@@ -1,0 +1,47 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "sku": {
+            "type": "string"
+        },
+        "title": {
+            "type": "string"
+        },
+        "cost": {
+            "type": "number"
+        },
+        "inventory": {
+            "type": "integer"
+        },
+        "serialRequired": {
+            "type": "boolean"
+        },
+        "images": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=image"
+            }
+        },
+        "upc": {
+            "type": "string"
+        },
+        "upcLink": {
+            "type": "string"
+        },
+        "model": {
+            "type": "string"
+        },
+        "brand": {
+            "type": "string"
+        },
+        "commission": {
+            "type": "number"
+        },
+        "status": {
+            "type": "integer"
+        }
+    }
+}

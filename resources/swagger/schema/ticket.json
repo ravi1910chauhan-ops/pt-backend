@@ -1,0 +1,140 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "buyer": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "address": {
+                    "type": "string"
+                },
+                "address2": {
+                    "type": "string"
+                },
+                "apt": {
+                    "type": "string"
+                },
+                "city": {
+                    "type": "string"
+                },
+                "state": {
+                    "type": "string"
+                },
+                "country": {
+                    "type": "string"
+                },
+                "zip": {
+                    "type": "integer"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "wholesaler": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "employee": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                }
+            }
+        },
+        "lastMessage": {
+            "type": "string",
+            "description": "buyer or employee"
+        },
+        "types": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=ticketType"
+            }
+        },
+        "title": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "priority": {
+            "description": "1 - Low, 2 - Medium, 3 - Critical",
+            "type": "integer"
+        },
+        "status": {
+            "description": "1 - Active, 2 - Inactive",
+            "type": "integer"
+        },
+        "createdByAdmin": {
+            "type": "bool"
+        },
+        "canBeDeleted": {
+            "type": "bool"
+        },
+        "createdBy": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                },
+                "roleId": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "files": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=file"
+            }
+        },
+        "returnTask": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=returnTask"
+            }
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

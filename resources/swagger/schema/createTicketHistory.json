@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "properties": {
+        "message": {
+            "type": "string"
+        },
+        "fileIds": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            },
+            "description": "IDs of uploaded files."
+        }
+    }
+}

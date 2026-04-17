@@ -1,0 +1,68 @@
+{
+    "post": {
+        "security": [],
+        "summary": "Create access token for APP",
+        "tags": [
+            "AnyBody"
+        ],
+        "operationId": "userCreateAccessToken",
+        "responses": {
+            "201": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status201"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "$ref": "?schema=token"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "email": {
+                                "type": "string",
+                                "description": "E-mail Minimum 2, maximum 255 characters",
+                                "example": "admin@nosend.net"
+                            },
+                            "password": {
+                                "type": "string",
+                                "description": "Minimum 2, maximum 255 characters",
+                                "example": "Password_0"
+                            },
+                            "timeOffset": {
+                                "type": "integer",
+                                "description": "User timezone offset in minutes"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

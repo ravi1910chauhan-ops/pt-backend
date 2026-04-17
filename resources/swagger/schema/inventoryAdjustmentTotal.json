@@ -1,0 +1,14 @@
+{
+    "type": "object",
+    "properties": {
+        "records": {
+            "type": "integer"
+        },
+        "quantity": {
+            "type": "integer"
+        },
+        "totalCost": {
+            "type": "number"
+        }
+    }
+}

@@ -1,0 +1,29 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "url": {
+            "type": "string"
+        },
+        "urlModified": {
+            "type": "string"
+        },
+        "filename": {
+            "type": "string"
+        },
+        "filesize": {
+            "type": "integer"
+        },
+        "filesizeModified": {
+            "type": "integer"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

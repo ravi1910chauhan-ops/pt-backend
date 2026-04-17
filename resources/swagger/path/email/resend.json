@@ -1,0 +1,50 @@
+{
+    "post": {
+        "security": [],
+        "summary": "Resend verification link",
+        "tags": [
+            "Email"
+        ],
+        "operationId": "emailResendVerification",
+        "responses": {
+            "204": {
+                "description": "No content",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status204"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "properties": {
+                            "email": {
+                                "type": "string",
+                                "example": "user@nosend.net"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

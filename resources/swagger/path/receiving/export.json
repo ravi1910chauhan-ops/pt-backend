@@ -1,0 +1,277 @@
+{
+    "get": {
+        "summary": "Receiving export",
+        "tags": [
+            "Receiving"
+        ],
+        "operationId": "receivingIndexExport",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            },
+            {
+              "in": "query",
+              "name": "sort",
+              "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+              "schema": {
+                "type": "string",
+                "enum": [
+                    "id",
+                    "-id",
+                    "buyer",
+                    "-buyer",
+                    "verified",
+                    "-verified",
+                    "void",
+                    "-void",
+                    "active",
+                    "-active",
+                    "receiptType",
+                    "-receiptType",
+                    "deliveryMethod",
+                    "-deliveryMethod",
+                    "warehouseId",
+                    "-warehouseId",
+                    "createdAt",
+                    "-createdAt",
+                    "notes",
+                    "-notes",
+                    "createdBy",
+                    "-createdBy",
+                    "itemsCount",
+                    "-itemsCount",
+                    "total",
+                    "-total"
+                ]
+              }
+            },
+            {
+                "in": "query",
+                "name": "upc",
+                "description": "Filter by upc",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "id",
+                "description": "Filter by id",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "receiptType",
+                "name": "receiptType",
+                "description": "Filter by receipt type",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "description": "Search filter",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "void",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter by void"
+            },
+            {
+                "in": "query",
+                "name": "tracking",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter by tracking"
+            },
+            {
+                "in": "query",
+                "name": "serials",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter by serials"
+            },
+            {
+                "in": "query",
+                "name": "notes",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter by notes"
+            },
+            {
+                "in": "query",
+                "name": "paid",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter by paid"
+            },
+            {
+                "in": "query",
+                "name": "verified",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter by verified"
+            },
+            {
+                "in": "query",
+                "name": "warehouse",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Filter by warehouse"
+            },
+            {
+                "in": "query",
+                "name": "deliveryMethod",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Filter by deliveryMethod"
+            },
+            {
+                "in": "query",
+                "name": "wholesaler",
+                "schema": {
+                    "type": "bool"
+                },
+                "required": false,
+                "description": "Filter by wholesaler"
+            },
+            {
+                "in": "query",
+                "name": "role",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Filter by role"
+            },
+            {
+                "in": "query",
+                "name": "buyerId",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Filter by buyerId"
+            },
+            {
+                "in": "query",
+                "name": "createdByUid",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Filter by createdByUid"
+            },
+            {
+                "in": "query",
+                "name": "createdDate",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "receiptId",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Filter by receiptId"
+            },
+            {
+                "in": "query",
+                "name": "receiptIdRange",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Filter by receiptId range"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=csv"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

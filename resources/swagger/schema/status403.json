@@ -1,0 +1,21 @@
+{
+    "allOf": [
+        {
+            "$ref": "?schema=responseModel"
+        },
+        {
+            "title": "403 Forbidden",
+            "properties": {
+                "code": {
+                    "example": "403"
+                },
+                "status": {
+                    "example": "error"
+                },
+                "message": {
+                    "example": "Forbidden"
+                }
+            }
+        }
+    ]
+}

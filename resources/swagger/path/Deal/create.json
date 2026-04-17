@@ -1,0 +1,30 @@
+{
+    "post": {
+        "summary": "Create a new deal",
+        "tags": ["Deal"],
+        "operationId": "createDeal",
+        "requestBody": {
+            "required": true,
+            "content": {
+                "application/json": {
+                    "schema": { "$ref": "?schema=dealCreateRequest" }
+                }
+            }
+        },
+        "responses": {
+            "201": {
+                "description": "Deal created successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                { "$ref": "?schema=status201" },
+                                { "properties": { "result": { "$ref": "?schema=deal" } } }
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

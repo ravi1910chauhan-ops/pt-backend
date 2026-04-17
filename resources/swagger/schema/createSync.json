@@ -1,0 +1,11 @@
+{
+    "type": "object",
+    "properties": {
+        "entityType": {
+            "type": "integer",
+            "required": true,
+            "description": "Sync type (items - 1, receipts - 2, invoices - 3, warehouses - 4)",
+            "default": 1
+        }
+    }
+}

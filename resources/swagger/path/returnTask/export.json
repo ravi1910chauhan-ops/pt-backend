@@ -1,0 +1,190 @@
+{
+    "get": {
+        "summary": "Return task export",
+        "tags": [
+            "Return Task"
+        ],
+        "operationId": "returnTaskIndexExport",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "sort",
+                "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "id",
+                        "-id",
+                        "sku",
+                        "-sku",
+                        "warehouse",
+                        "-warehouse",
+                        "ticketId",
+                        "-ticketId",
+                        "receiptId",
+                        "-receiptId",
+                        "createdAt",
+                        "-createdAt",
+                        "updatedAt",
+                        "-updatedAt",
+                        "createdBy",
+                        "-createdBy",
+                        "status",
+                        "-status"
+                    ]
+                }
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "description": "Search filter",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_search",
+                "description": "Search filter by sku and upc",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_sku",
+                "description": "Search by sku",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_upc",
+                "description": "Search by upc",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_warehouseId",
+                "description": "Filter by warehouse id (system id)",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "id",
+                "description": "Filter by id",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdBy",
+                "description": "Filter by created by user",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "returnTaskId",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Filter by return task ids. Could be delimited with comma"
+            },
+            {
+                "in": "query",
+                "name": "status",
+                "description": "Filter by status",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "type",
+                "description": "Filter by type",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "tracking",
+                "description": "Filter by tracking number",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdAt",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "updatedAt",
+                "description": "Updated at filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=csv"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

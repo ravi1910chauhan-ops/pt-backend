@@ -1,0 +1,44 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Support\Facades\DB;
+
+class CreateSearchView extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        DB::statement('DROP VIEW IF EXISTS search_views;');
+        DB::statement("CREATE VIEW search_views AS
+        SELECT users.id as id, uid as uid, p.first_name as first_name, p.last_name as last_name, p.business_name as business_name,
+        email as email, null as sku, null as upc, null as tracking_number, users.created_at as created, 'user' as entity
+        from users
+        JOIN user_profiles p ON p.user_id = users.id
+        UNION
+        SELECT id AS id, null as uid, null as first_name, null as last_name, null as business_name, null AS email, null as sku,
+        null as upc, null as tracking_number, created_at as created, 'receipt' as entity
+        from receipts
+        UNION
+        SELECT id AS id, null as uid, null as first_name, null as last_name, null as business_name, null AS email, sku as sku,
+        upc as upc, null as tracking_number, created_at as created, 'item' as entity
+        from items
+        UNION
+        SELECT id as id, null as uid, null as first_name, null as last_name, null as business_name, null as email,
+        null as sku, null as upc, tracking_number as tracking_number, created_at as created, 'trackingNumber' as entity
+        from tracking_numbers
+        UNION
+        SELECT id as id, null as uid, null as first_name, null as last_name, null as business_name, null as email,
+        null as sku, null as upc, null as tracking_number, created_at as created, 'invoice' as entity
+        from invoices;"
+        );
+    }
+
+    public function down()
+    {
+        DB::statement("DROP VIEW IF EXISTS search_views");
+    }
+}

@@ -1,0 +1,267 @@
+{
+    "get": {
+        "summary": "Backup list",
+        "tags": [
+            "Backup"
+        ],
+        "operationId": "backupList",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            },
+            {
+                "in": "query",
+                "name": "sort",
+                "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "createdAt",
+                        "-createdAt",
+                        "createdBy",
+                        "-createdBy",
+                        "size",
+                        "-size",
+                        "id",
+                        "-id",
+                        "name",
+                        "-name"
+                    ]
+                }
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "description": "Search filter",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "taskType",
+                "description": "Backup task type filter: backup, restore",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "status",
+                "description": "Status filter: 1 - New, 2 - In process, 3 - Error, 4 - Done, 5 - Cancelled",
+                "schema": {
+                    "type": "int"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdDate",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=backupTask"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "post": {
+        "summary": "Backup create",
+        "tags": [
+            "Backup"
+        ],
+        "operationId": "backupCreate",
+        "responses": {
+            "201": {
+                "description": "Created",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status201"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=backupTask"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "delete": {
+        "summary": "Backup delete",
+        "tags": [
+            "Backup"
+        ],
+        "operationId": "backupDelete",
+        "responses": {
+            "204": {
+                "description": "No content",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status204"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status404"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

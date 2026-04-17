@@ -1,0 +1,50 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "images": {
+            "type": "array",
+            "$ref": "?schema=image"
+        },
+        "sku": {
+            "type": "string"
+        },
+        "receiptId": {
+            "type": "integer"
+        },
+        "warehouse": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "warehouseId": {
+                    "type": "string"
+                }
+            }
+        },
+        "expectedQuantity": {
+            "type": "integer"
+        },
+        "receivedQuantity": {
+            "type": "integer"
+        },
+        "cost": {
+            "type": "integer"
+        },
+        "commission": {
+            "type": "number"
+        },
+        "totalCost": {
+            "type": "integer"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "properties": {
+        "serialCode": {
+            "type": "string"
+        },
+        "sku": {
+            "type": "string"
+        },
+        "isReceipt": {
+            "type": "boolean",
+            "description": "Not required. Pass true if creating tracking number from receipt"
+        }
+    }
+}

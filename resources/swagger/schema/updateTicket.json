@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "properties": {
+        "buyerId": {
+            "type": "integer"
+        },
+        "priority": {
+            "type": "integer"
+        },
+        "employeeId": {
+            "type": "integer",
+            "description": "Required if ticket created by buyer"
+        }
+    }
+}

@@ -1,0 +1,32 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "rmaTrackingId": {
+            "type": "integer"
+        },
+        "returnItem": {
+            "type": "object",
+            "items": {
+                "$ref": "?schema=returnTaskItem"
+            }
+        },
+        "quantity": {
+            "type": "integer"
+        },
+        "serial": {
+            "type": "object",
+            "items": {
+                "$ref": "?schema=serial"
+            }
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

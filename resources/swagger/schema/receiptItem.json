@@ -1,0 +1,56 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "receiptId": {
+            "type": "integer"
+        },
+        "itemId": {
+            "type": "integer"
+        },
+        "sku": {
+            "type": "string"
+        },
+        "upc": {
+            "type": "string"
+        },
+        "logo": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=image"
+            }
+        },
+        "expectedQuantity": {
+            "type": "integer"
+        },
+        "receivedQuantity": {
+            "type": "integer"
+        },
+        "cost": {
+            "type": "number"
+        },
+        "commission": {
+            "type": "number"
+        },
+        "serialRequired": {
+            "type": "boolean"
+        },
+        "requiredSerialLength": {
+            "type": "integer"
+        },
+        "serials": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=serial"
+            }
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

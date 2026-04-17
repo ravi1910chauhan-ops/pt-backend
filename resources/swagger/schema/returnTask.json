@@ -1,0 +1,116 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "receipt_id": {
+            "type": "integer"
+        },
+        "trackingNumbers": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=returnTaskTrackingNumber"
+            }
+        },
+        "warehouse": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "warehouseId": {
+                    "type": "string"
+                }
+            }
+        },
+        "ticket_id": {
+            "type": "integer"
+        },
+        "status": {
+            "type": "integer",
+            "description": "1 Ready, 2 Hold, 3 Ticket, 4 Label, 5 Void, 6 Sent, 7 Discard, 8 Add"
+        },
+        "notes": {
+            "type": "integer"
+        },
+        "receiptBuyer": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "ticketBuyer": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "createdBy": {
+            "type": "object",
+            "properties": {
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "items": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=returnTaskItem"
+            }
+        },
+        "rmaTrackingNumbers": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=rmaTrackingNumber"
+            }
+        },
+        "itemsQuantity": {
+            "type": "integer"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

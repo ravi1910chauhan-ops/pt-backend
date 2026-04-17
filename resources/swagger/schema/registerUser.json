@@ -1,0 +1,58 @@
+{
+    "type": "object",
+    "properties": {
+        "email": {
+            "type": "string"
+        },
+        "password": {
+            "type": "string",
+            "description": "Minimum 2, maximum 255 characters"
+        },
+        "confirmPassword": {
+            "type": "string",
+            "description": "Minimum 2, maximum 255 characters"
+        },
+        "firstName": {
+            "type": "string"
+        },
+        "lastName": {
+            "type": "string"
+        },
+        "businessName": {
+            "type": "string"
+        },
+        "address": {
+            "type": "string"
+        },
+        "apt": {
+            "type": "integer"
+        },
+        "city": {
+            "type": "string"
+        },
+        "state": {
+            "type": "string"
+        },
+        "country": {
+            "type": "string"
+        },
+        "zip": {
+            "type": "integer"
+        },
+        "cellPhone": {
+            "type": "string"
+        },
+        "workPhone": {
+            "type": "string"
+        },
+        "referralSource": {
+            "type": "string"
+        },
+        "reasonForJoin": {
+            "type": "integer"
+        },
+        "termsAndConditions": {
+            "type": "integer"
+        }
+    }
+}

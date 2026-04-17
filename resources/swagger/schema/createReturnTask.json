@@ -1,0 +1,42 @@
+{
+    "type": "object",
+    "properties": {
+        "receiptId": {
+            "type": "integer",
+            "description": "Receipt id, required"
+        },
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "itemId": {
+                        "type": "integer"
+                    },
+                    "quantity": {
+                        "type": "integer"
+                    },
+                    "type": {
+                        "type": "integer",
+                        "description": "1 - Damage, 2 - Empty, 3 - Wrong, 4 - Inactive, 5 - Buyer request"
+                    },
+                    "serials": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "files": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "description": {
+                        "type": "string"
+                    }
+                }
+            }
+        }
+    }
+}

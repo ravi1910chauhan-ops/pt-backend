@@ -1,0 +1,50 @@
+{
+    "type": "object",
+    "properties": {
+        "role": {
+            "type": "integer"
+        },
+        "wholesaler": {
+            "type": "boolean"
+        },
+        "email": {
+            "type": "string"
+        },
+        "firstName": {
+            "type": "string"
+        },
+        "lastName": {
+            "type": "string"
+        },
+        "businessName": {
+            "type": "string"
+        },
+        "address": {
+            "type": "string"
+        },
+        "apt": {
+            "type": "integer"
+        },
+        "city": {
+            "type": "string"
+        },
+        "state": {
+            "type": "string"
+        },
+        "cellPhone": {
+            "type": "string"
+        },
+        "workPhone": {
+            "type": "string"
+        },
+        "country": {
+            "type": "string"
+        },
+        "zip": {
+            "type": "integer"
+        },
+        "notificationsReceiving": {
+            "type": "boolean"
+        }
+    }
+}

@@ -1,0 +1,13 @@
+{
+    "type": "object",
+    "properties": {
+        "token": {
+            "type": "string",
+            "description": "token"
+        },
+        "action": {
+            "type": "string",
+            "description": "email-verification, verification-code, change-password, account-creation-verification, change-email';"
+        }
+    }
+}

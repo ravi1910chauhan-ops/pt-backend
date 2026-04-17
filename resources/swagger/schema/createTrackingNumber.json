@@ -1,0 +1,15 @@
+{
+    "type": "object",
+    "properties": {
+        "trackingNumber": {
+            "type": "string"
+        },
+        "buyerId": {
+            "type": "integer"
+        },
+        "isReceipt": {
+            "type": "boolean",
+            "description": "Not required. Pass true if creating tracking number from receipt"
+        }
+    }
+}

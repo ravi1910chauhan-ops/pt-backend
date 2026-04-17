@@ -1,0 +1,44 @@
+{
+    "type": "object",
+    "properties": {
+        "upc": {
+            "type": "string"
+        },
+        "title": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "brand": {
+            "type": "string"
+        },
+        "model": {
+            "type": "string"
+        },
+        "color": {
+            "type": "string"
+        },
+        "size": {
+            "type": "string"
+        },
+        "dimensions": {
+            "type": "string"
+        },
+        "weight": {
+            "type": "number"
+        },
+        "category": {
+            "type": "string"
+        },
+        "elid": {
+            "type": "string"
+        },
+        "images": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=image"
+            }
+        }
+    }
+}

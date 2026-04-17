@@ -1,0 +1,33 @@
+{
+    "delete": {
+        "summary": "Delete a deal",
+        "tags": ["Deal"],
+        "operationId": "deleteDeal",
+        "parameters": [
+            {
+                "in": "path",
+                "name": "id",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": true,
+                "description": "The ID of the deal to delete"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Deal deleted successfully",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                { "$ref": "?schema=status200" },
+                                { "properties": { "message": { "type": "string", "example": "Deal deleted successfully" } } }
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

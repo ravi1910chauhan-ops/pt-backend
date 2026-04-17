@@ -1,0 +1,19 @@
+{
+    "type": "object",
+    "properties": {
+        "type": {
+            "type": "integer",
+            "description": "1 - Credit, 2 - Charge"
+        },
+        "buyerId": {
+            "type": "integer",
+            "description": "User ID with buyer role"
+        },
+        "amount": {
+            "type": "number"
+        },
+        "notes": {
+            "type": "string"
+        }
+    }
+}

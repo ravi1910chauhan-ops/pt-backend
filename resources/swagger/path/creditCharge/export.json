@@ -1,0 +1,159 @@
+{
+    "get": {
+        "summary": "Credit charge list export",
+        "tags": [
+            "Credits&Charges"
+        ],
+        "operationId": "creditChargeListExport",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "description": "Search filter",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "type",
+                "description": "Type filter, separated by comma",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "buyerIds",
+                "description": "Buyer filter, separated by comma",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "role",
+                "description": "Role filter (buyer, wholesaler)",
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "buyer",
+                        "wholesaler"
+                    ]
+                }
+            },
+            {
+                "in": "query",
+                "name": "sort",
+                "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "amount",
+                        "-amount",
+                        "createdAt",
+                        "-createdAt",
+                        "type",
+                        "-type",
+                        "notes",
+                        "-notes",
+                        "buyerId",
+                        "-buyerId",
+                        "createdBy",
+                        "-createdBy"
+                    ]
+                }
+            },
+            {
+                "in": "query",
+                "name": "wholesaler",
+                "schema": {
+                    "type": "bool"
+                },
+                "required": false,
+                "description": "Filter by wholesaler"
+            },
+            {
+                "in": "query",
+                "name": "createdByUid",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Filter by createdByUid"
+            },
+            {
+                "in": "query",
+                "name": "createdDate",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=csv"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

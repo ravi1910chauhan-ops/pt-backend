@@ -1,0 +1,63 @@
+{
+    "post": {
+        "security": [],
+        "summary": "Send verification code",
+        "tags": [
+            "AnyBody"
+        ],
+        "description": "method: email | phone",
+        "operationId": "userSendVerificationCode",
+        "responses": {
+            "201": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status204"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            },
+            "429": {
+                "description": "Too many attemps"
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "email": {
+                                "type": "string",
+                                "description": "E-mail Minimum 2, maximum 255 characters"
+                            },
+                            "phone": {
+                                "type": "string",
+                                "description": "Phone, maximum 255 characters"
+                            },
+                            "method": {
+                                "type": "string",
+                                "description": "email or phone"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

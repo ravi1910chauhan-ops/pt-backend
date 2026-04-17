@@ -1,0 +1,109 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "sku": {
+            "type": "string"
+        },
+        "title": {
+            "type": "string"
+        },
+        "cost": {
+            "type": "number"
+        },
+        "canBeDeleted": {
+            "type": "boolean"
+        },
+        "inventory": {
+            "type": "integer"
+        },
+        "totalCost": {
+            "type": "number"
+        },
+        "doubleVerify": {
+            "type": "boolean"
+        },
+        "serialRequired": {
+            "type": "boolean"
+        },
+        "sellercloudSerialRequired": {
+            "type": "boolean"
+        },
+        "images": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=image"
+            }
+        },
+        "upc": {
+            "type": "string"
+        },
+        "upcLink": {
+            "type": "string"
+        },
+        "model": {
+            "type": "string"
+        },
+        "partNumber": {
+            "type": "string"
+        },
+        "brand": {
+            "type": "string"
+        },
+        "asin": {
+            "type": "string"
+        },
+        "requiredSerialLength": {
+            "type": "integer"
+        },
+        "description": {
+            "type": "string"
+        },
+        "color": {
+            "type": "string"
+        },
+        "dimension": {
+            "type": "string"
+        },
+        "weight": {
+            "type": "integer"
+        },
+        "price": {
+            "type": "number"
+        },
+        "calculatedCost": {
+            "type": "number"
+        },
+        "commission": {
+            "type": "number"
+        },
+        "boxQuantity": {
+            "type": "integer"
+        },
+        "boxWeight": {
+            "type": "integer"
+        },
+        "boxType": {
+            "$ref": "?schema=boxType"
+        },
+        "status": {
+            "type": "integer"
+        },
+        "hasReceipts": {
+            "type": "boolean",
+            "description": "field is needed for client to check requiredSerialLength field disabling"
+        },
+        "hasInvoices": {
+            "type": "boolean",
+            "description": "field is needed for client to check requiredSerialLength field disabling"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

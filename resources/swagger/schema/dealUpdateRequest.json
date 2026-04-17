@@ -1,0 +1,31 @@
+{
+    "type": "object",
+    "properties": {
+        "title": {
+            "type": "string"
+        },
+        "cost": {
+            "type": "number"
+        },
+        "commission": {
+            "type": "number"
+        },
+        "in_store": {
+            "type": "boolean"
+        },
+        "on_sale": {
+            "type": "boolean"
+        },
+        "location": {
+            "type": "string"
+        },
+        "start_date": {
+            "type": "string",
+            "format": "date-time"
+        },
+        "end_date": {
+            "type": "string",
+            "format": "date-time"
+        }
+    }
+}

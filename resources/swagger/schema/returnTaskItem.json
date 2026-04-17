@@ -1,0 +1,45 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "returnTaskId": {
+            "type": "integer"
+        },
+        "item": {
+            "type": "object",
+            "items": {
+                "$ref": "?schema=item"
+            }
+        },
+        "description": {
+            "type": "string"
+        },
+        "type": {
+            "type": "integer",
+            "description": "1 Damaged, 2 Empty, 3 - Wrong, 4 - Inactive"
+        },
+        "quantity": {
+            "type": "integer"
+        },
+        "serials": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=serial"
+            }
+        },
+        "files": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=file"
+            }
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

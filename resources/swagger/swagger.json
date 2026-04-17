@@ -1,0 +1,521 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "description": "API for mobile && js applications.",
+        "version": "1.0.0",
+        "title": "BMI Traders API"
+    },
+    "security": [
+        {
+            "Bearer": []
+        }
+    ],
+    "servers": [
+        {
+            "url": "/rest"
+        }
+    ],
+    "paths": {
+        "/v1/user/login": {
+            "$ref": "?path=user&method=login"
+        },
+        "/v1/user/send-code": {
+            "$ref": "?path=user&method=sendCode"
+        },
+        "/v1/user/verify-code": {
+            "$ref": "?path=user&method=verifyCode"
+        },
+        "/v1/user/register": {
+            "$ref": "?path=user&method=register"
+        },
+        "/v1/user/current": {
+            "$ref": "?path=user&method=current"
+        },
+        "/v1/user/logout": {
+            "$ref": "?path=user&method=logout"
+        },
+        "/v1/config": {
+            "$ref": "?path=other&method=config"
+        },
+        "/v1/pages": {
+            "$ref": "?path=page&method=pages"
+        },
+        "/v1/pages/{slug}": {
+            "$ref": "?path=page&method=page"
+        },
+        "/v1/user/change-password": {
+            "$ref": "?path=user&method=changePassword"
+        },
+        "/v1/user/{id}/change-password": {
+            "$ref": "?path=user&method=changeUserPassword"
+        },
+        "/v1/user/change-email": {
+            "$ref": "?path=user&method=changeEmail"
+        },
+        "/v1/user/recovery-password": {
+            "$ref": "?path=user&method=recoveryPassword"
+        },
+        "/v1/user/new-password": {
+            "$ref": "?path=user&method=newPassword"
+        },
+        "/v1/user/set-password": {
+            "$ref": "?path=user&method=setPassword"
+        },
+        "/v1/user/verify-token": {
+            "$ref": "?path=user&method=verifyToken"
+        },
+        "/v1/user/create": {
+            "$ref": "?path=user&method=create"
+        },
+        "/v1/user/list": {
+            "$ref": "?path=user&method=list"
+        },
+        "/v1/user/list/export": {
+            "$ref": "?path=user&method=export"
+        },
+        "/v1/user/{id}": {
+            "$ref": "?path=user&method=getUpdate"
+        },
+        "/v1/user/enable": {
+            "$ref": "?path=user&method=enable"
+        },
+        "/v1/user/phone/send-code": {
+            "$ref": "?path=user/phone&method=send"
+        },
+        "/v1/user/phone/verify-code": {
+            "$ref": "?path=user/phone&method=verify"
+        },
+        "/v1/user": {
+            "$ref": "?path=user&method=deleteUser"
+        },
+        "/v1/email/resend": {
+            "$ref": "?path=email&method=resend"
+        },
+        "/v1/email/verification": {
+            "$ref": "?path=email&method=verification"
+        },
+        "/v1/email/verify-new": {
+            "$ref": "?path=email&method=verifyNew"
+        },
+        "/v1/email/check": {
+            "$ref": "?path=email&method=check"
+        },
+        "/v1/phone/check": {
+            "$ref": "?path=phone&method=check"
+        },
+        "/v1/geo/states": {
+            "$ref": "?path=geo&method=states"
+        },
+        "/v1/geo/countries": {
+            "$ref": "?path=geo&method=countries"
+        },
+        "/v1/warehouse": {
+            "$ref": "?path=warehouse&method=list"
+        },
+        "/v1/warehouse/enable": {
+            "$ref": "?path=warehouse&method=enable"
+        },
+        "/v1/warehouse/{id}": {
+            "$ref": "?path=warehouse&method=view"
+        },
+        "/v1/warehouse/{id}/inventory": {
+            "$ref": "?path=warehouse&method=inventory"
+        },
+        "/v1/warehouse/{id}/inventory/export": {
+            "$ref": "?path=warehouse&method=inventoryExport"
+        },
+        "/v1/box-type": {
+            "$ref": "?path=boxType&method=list"
+        },
+        "/v1/box-type/{id}": {
+            "$ref": "?path=boxType&method=item"
+        },
+        "/v1/item": {
+            "$ref": "?path=item&method=list"
+        },
+        "/v1/item/export": {
+            "$ref": "?path=item&method=export"
+        },
+        "/v1/item/check-upc": {
+            "$ref": "?path=item&method=checkUpc"
+        },
+        "/v1/item/{id}": {
+            "$ref": "?path=item&method=view"
+        },
+        "/v1/item/{id}/recalculate-cost": {
+            "$ref": "?path=item&method=recalculateCost"
+        },
+        "/v1/item/{barcode}": {
+            "$ref": "?path=item&method=exportBarcode"
+        },
+        "/v1/item/{id}/inventory": {
+            "$ref": "?path=item&method=inventory"
+        },
+        "/v1/item/enable": {
+            "$ref": "?path=item&method=enable"
+        },
+        "/v1/inventory-adjustment": {
+            "$ref": "?path=inventoryAdjustment&method=list"
+        },
+        "/v1/inventory-adjustment/total": {
+            "$ref": "?path=inventoryAdjustment&method=total"
+        },
+        "/v1/inventory-adjustment/{id}": {
+            "$ref": "?path=inventoryAdjustment&method=view"
+        },
+        "/v1/inventory-adjustment/export": {
+            "$ref": "?path=inventoryAdjustment&method=export"
+        },
+        "/v1/serial": {
+            "$ref": "?path=serial&method=list"
+        },
+        "/v1/serial/{id}": {
+            "$ref": "?path=serial&method=view"
+        },
+        "/v1/serial/export": {
+            "$ref": "?path=serial&method=export"
+        },
+        "/v1/tracking-number": {
+            "$ref": "?path=trackingNumber&method=list"
+        },
+        "/v1/tracking-number/{id}": {
+            "$ref": "?path=trackingNumber&method=view"
+        },
+        "/v1/tracking-number/{id}/package-item": {
+            "$ref": "?path=trackingNumber&method=packageItem"
+        },
+        "/v1/tracking-number/total": {
+            "$ref": "?path=trackingNumber&method=total"
+        },
+        "/v1/tracking-number/reject": {
+            "$ref": "?path=trackingNumber&method=reject"
+        },
+        "/v1/tracking-number/export": {
+            "$ref": "?path=trackingNumber&method=export"
+        },
+        "/v1/image/": {
+            "$ref": "?path=image&method=list"
+        },
+        "/v1/file/": {
+            "$ref": "?path=file&method=list"
+        },
+        "/v1/file/{id}": {
+            "$ref": "?path=file&method=view"
+        },
+        "/v1/receipt/": {
+            "$ref": "?path=receipt&method=list"
+        },
+        "/v1/receipt/item": {
+            "$ref": "?path=receiptItem&method=list"
+        },
+        "/v1/receipt/{id}": {
+            "$ref": "?path=receipt&method=view"
+        },
+        "/v1/receiving/": {
+            "$ref": "?path=receiving&method=list"
+        },
+        "/v1/receiving/export": {
+            "$ref": "?path=receiving&method=export"
+        },
+        "/v1/receiving/{id}": {
+            "$ref": "?path=receiving&method=view"
+        },
+        "/v1/receiving/{id}/pdf": {
+            "$ref": "?path=receiving&method=pdf"
+        },
+        "/v1/receiving/{id}/package-items": {
+            "$ref": "?path=receiving&method=packageItems"
+        },
+        "/v1/receiving/{id}/switch": {
+            "$ref": "?path=receiving&method=switch"
+        },
+        "/v1/receiving/total": {
+            "$ref": "?path=receiving&method=total"
+        },
+        "/v1/payment/balance": {
+            "$ref": "?path=payment&method=balance"
+        },
+        "/v1/payment/{id}": {
+            "$ref": "?path=payment&method=view"
+        },
+        "/v1/payment/{id}/export": {
+            "$ref": "?path=payment&method=pdf"
+        },
+        "/v1/payment": {
+            "$ref": "?path=payment&method=list"
+        },
+        "/v1/payment/export": {
+            "$ref": "?path=payment&method=export"
+        },
+        "/v1/payment/total": {
+            "$ref": "?path=payment&method=total"
+        },
+        "/v1/payment/{id}/change-order": {
+            "$ref": "?path=payment&method=changeOrder"
+        },
+        "/v1/payment/change-order-all": {
+            "$ref": "?path=payment&method=changeOrderAll"
+        },
+        "/v1/payment/bulk": {
+            "$ref": "?path=payment&method=bulk"
+        },
+        "/v1/payment/export-pdf": {
+            "$ref": "?path=payment&method=exportPdf"
+        },
+        "/v1/invoice": {
+            "$ref": "?path=invoice&method=list"
+        },
+        "/v1/invoice/export": {
+            "$ref": "?path=invoice&method=export"
+        },
+        "/v1/invoice/{id}": {
+            "$ref": "?path=invoice&method=view"
+        },
+        "/v1/invoice/{id}/pdf": {
+            "$ref": "?path=invoice&method=pdf"
+        },
+        "/v1/invoice/{id}/package-slip": {
+            "$ref": "?path=invoice&method=packageSlip"
+        },
+        "/v1/invoice/total": {
+            "$ref": "?path=invoice&method=total"
+        },
+        "/v1/invoice/{id}/package-items": {
+            "$ref": "?path=invoice&method=packageItems"
+        },
+        "/v1/invoice-tracking-number/{id}": {
+            "$ref": "?path=invoiceTracking&method=view"
+        },
+        "/v1/invoice-tracking-number": {
+            "$ref": "?path=invoiceTracking&method=list"
+        },
+        "/v1/backup": {
+            "$ref": "?path=backup&method=list"
+        },
+        "/v1/backup/{id}": {
+            "$ref": "?path=backup&method=view"
+        },
+        "/v1/backup/restore": {
+            "$ref": "?path=backup&method=restore"
+        },
+        "/v1/credits-and-charges": {
+            "$ref": "?path=creditCharge&method=list"
+        },
+        "/v1/credits-and-charges/{id}": {
+            "$ref": "?path=creditCharge&method=view"
+        },
+        "/v1/credits-and-charges/total": {
+            "$ref": "?path=creditCharge&method=total"
+        },
+        "/v1/credits-and-charges/export": {
+            "$ref": "?path=creditCharge&method=export"
+        },
+        "/v1/search": {
+            "$ref": "?path=search&method=list"
+        },
+        "/v1/ticket": {
+            "$ref": "?path=ticket&method=list"
+        },
+        "/v1/ticket/{id}": {
+            "$ref": "?path=ticket&method=view"
+        },
+        "/v1/ticket/{id}/status": {
+            "$ref": "?path=ticket&method=status"
+        },
+        "/v1/ticket/type": {
+            "$ref": "?path=ticket&method=listType"
+        },
+        "/v1/ticket/{id}/files": {
+            "$ref": "?path=ticket&method=fileList"
+        },
+        "/v1/ticket/export": {
+            "$ref": "?path=ticket&method=listExport"
+        },
+        "/v1/ticket/type/{id}": {
+            "$ref": "?path=ticket&method=changeTicketType"
+        },
+        "/v1/ticket/{id}/history": {
+            "$ref": "?path=ticketHistory&method=list"
+        },
+        "/v1/ticket/history/{id}": {
+            "$ref": "?path=ticketHistory&method=view"
+        },
+        "/v1/saved-reply": {
+            "$ref": "?path=savedReply&method=list"
+        },
+        "/v1/saved-reply/{id}": {
+            "$ref": "?path=savedReply&method=view"
+        },
+        "/v1/return-task": {
+            "$ref": "?path=returnTask&method=list"
+        },
+        "/v1/return-task/export": {
+            "$ref": "?path=returnTask&method=export"
+        },
+        "/v1/return-task/{id}": {
+            "$ref": "?path=returnTask&method=view"
+        },
+        "/v1/return-task/{id}/ticket": {
+            "$ref": "?path=returnTask&method=ticket"
+        },
+        "/v1/return-task/bulk": {
+            "$ref": "?path=returnTask&method=bulk"
+        },
+        "/v1/return-task/serial": {
+            "$ref": "?path=returnTask&method=serial"
+        },
+        "/v1/rma": {
+            "$ref": "?path=rma&method=list"
+        },
+        "/v1/rma/{id}": {
+            "$ref": "?path=rma&method=view"
+        },
+        "/v1/sellercloud/sync": {
+            "$ref": "?path=sellercloud&method=sync"
+        },
+        "/v1/sellercloud/log": {
+            "$ref": "?path=sellercloud&method=log"
+        },
+        "/v1/sellercloud/log/export": {
+            "$ref": "?path=sellercloud&method=logExport"
+        },
+        "/v1/deal": {
+            "$ref": "?path=deal&method=list"
+        },
+        "/v1/deal/{id}": {
+            "$ref": "?path=deal&method=view"
+        },
+        "/v1/deal/create": {
+            "$ref": "?path=deal&method=create"
+        },
+        "/v1/deal/update/{id}": {
+            "$ref": "?path=deal&method=update"
+        },
+        "/v1/deal/delete/{id}": {
+            "$ref": "?path=deal&method=delete"
+        }
+    },
+    "components": {
+        "securitySchemes": {
+            "Bearer": {
+                "description": "",
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": ""
+            }
+        },
+        "schemas": {
+            "responseModel": {
+                "$ref": "?schema=responseModel"
+            },
+            "validateError": {
+                "$ref": "?schema=validateError"
+            },
+            "status200": {
+                "$ref": "?schema=status200"
+            },
+            "status201": {
+                "$ref": "?schema=status201"
+            },
+            "status204": {
+                "$ref": "?schema=status204"
+            },
+            "status400": {
+                "$ref": "?schema=status400"
+            },
+            "status401": {
+                "$ref": "?schema=status401"
+            },
+            "status403": {
+                "$ref": "?schema=status403"
+            },
+            "status404": {
+                "$ref": "?schema=status404"
+            },
+            "status422": {
+                "$ref": "?schema=status422"
+            },
+            "status500": {
+                "$ref": "?schema=status500"
+            },
+            "status503": {
+                "$ref": "?schema=status503"
+            },
+            "user": {
+                "$ref": "?schema=user"
+            },
+            "token": {
+                "$ref": "?schema=token"
+            },
+            "staticPage": {
+                "$ref": "?schema=staticPage"
+            },
+            "geoCity": {
+                "$ref": "?schema=geoCity"
+            },
+            "config": {
+                "$ref": "?schema=config"
+            },
+            "recoveryPasswordRequest": {
+                "$ref": "?schema=recoveryPasswordRequest"
+            },
+            "recoveryPassword": {
+                "$ref": "?schema=recoveryPassword"
+            },
+            "setPassword": {
+                "$ref": "?schema=setPassword"
+            },
+            "verifyToken": {
+                "$ref": "?schema=verifyToken"
+            },
+            "createUser": {
+                "$ref": "?schema=createUser"
+            },
+            "userProfile": {
+                "$ref": "?schema=userProfile"
+            },
+            "warehouse": {
+                "$ref": "?schema=warehouse"
+            },
+            "item": {
+                "$ref": "?schema=item"
+            },
+            "inventoryAdjustment": {
+                "$ref": "?schema=inventoryAdjustment"
+            },
+            "trackingNumber": {
+                "$ref": "?schema=trackingNumber"
+            },
+            "trackingNumberTotal": {
+                "$ref": "?schema=trackingNumberTotal"
+            },
+            "receipt": {
+                "$ref": "?schema=receipt"
+            },
+            "image": {
+                "$ref": "?schema=image"
+            },
+            "payment": {
+                "$ref": "?schema=payment"
+            },
+            "invoice": {
+                "$ref": "?schema=invoice"
+            },
+            "backupTask": {
+                "$ref": "?schema=backupTask"
+            },
+            "file": {
+                "$ref": "?schema=file"
+            },
+            "ticket": {
+                "$ref": "?schema=ticket"
+            },
+            "ticketType": {
+                "$ref": "?schema=ticketType"
+            },
+            "deal": {
+                "$ref": "?schema=deal"
+            }
+        }
+    }
+}

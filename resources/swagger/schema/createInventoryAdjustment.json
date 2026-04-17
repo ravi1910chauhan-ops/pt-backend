@@ -1,0 +1,17 @@
+{
+    "type": "object",
+    "properties": {
+        "warehouseId": {
+            "type": "integer"
+        },
+        "sku": {
+            "type": "string"
+        },
+        "quantity": {
+            "type": "integer"
+        },
+        "notes": {
+            "type": "string"
+        }
+    }
+}

@@ -1,0 +1,14 @@
+{
+    "type": "object",
+    "properties": {
+        "warehouseId": {
+            "type": "string"
+        },
+        "quantity": {
+            "type": "integer"
+        },
+        "cost": {
+            "type": "number"
+        }
+    }
+}

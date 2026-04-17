@@ -1,0 +1,54 @@
+{
+    "get": {
+        "security": [],
+        "summary": "Static page view",
+        "tags": [
+            "AnyBody"
+        ],
+        "operationId": "pagesView",
+        "parameters": [
+            {
+                "in": "path",
+                "name": "slug",
+                "description": "",
+                "required": true,
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "$ref": "?schema=staticPage"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

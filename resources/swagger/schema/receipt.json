@@ -1,0 +1,119 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "receiptType": {
+            "type": "integer",
+            "description": "1 - Purchase order, 2 - Receiving (default)"
+        },
+        "status": {
+            "type": "integer",
+            "description": "1 - Verified, 2 - Unverified"
+        },
+        "manualStatus": {
+            "type": "boolean"
+        },
+        "total": {
+            "type": "number"
+        },
+        "itemsCount": {
+            "type": "integer"
+        },
+        "itemsQuantity": {
+            "type": "integer"
+        },
+        "warehouse": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "warehouseId": {
+                    "type": "string"
+                }
+            }
+        },
+        "deliveryMethod": {
+            "type": "integer"
+        },
+        "trackingNumbers": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=trackingNumber"
+            }
+        },
+        "items": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=receiptItem"
+            }
+        },
+        "buyer": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "createdBy": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "returnTask": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=returnTask"
+            }
+        },
+        "notes": {
+            "type": "string"
+        },
+        "void": {
+            "type": "boolean"
+        },
+        "active": {
+            "type": "boolean"
+        },
+        "wpo": {
+            "type": "boolean",
+            "description": "true - was in Purchase Order else false"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

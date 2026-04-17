@@ -1,0 +1,129 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "userId": {
+            "type": "integer"
+        },
+        "role": {
+            "type": "integer",
+            "description": "1 - Admin, 2 - Manager, 3 - Buyer, 4 - Receiver"
+        },
+        "wholesaler": {
+            "type": "boolean"
+        },
+        "email": {
+            "type": "string"
+        },
+        "firstName": {
+            "type": "string"
+        },
+        "lastName": {
+            "type": "string"
+        },
+        "businessName": {
+            "type": "string"
+        },
+        "dateOfBirth": {
+            "type": "string"
+        },
+        "socialSecurity": {
+            "type": "string"
+        },
+        "address": {
+            "type": "string"
+        },
+        "address2": {
+            "type": "string"
+        },
+        "apt": {
+            "type": "string"
+        },
+        "city": {
+            "type": "string"
+        },
+        "state": {
+            "type": "string"
+        },
+        "country": {
+            "type": "string"
+        },
+        "zip": {
+            "type": "integer"
+        },
+        "cellPhone": {
+            "type": "string"
+        },
+        "workPhone": {
+            "type": "string"
+        },
+        "emailVerified": {
+            "type": "boolean"
+        },
+        "phoneVerified": {
+            "type": "boolean"
+        },
+        "totalLogins": {
+            "type": "integer"
+        },
+        "status": {
+            "type": "integer",
+            "description": "1 - New, 2 - Active(Enabled), 3 - Blocked(Disabled), 4 - Deleted"
+        },
+        "notificationsReceiving": {
+            "type": "boolean"
+        },
+        "reasonForJoin": {
+            "type": "string"
+        },
+        "referralSource": {
+            "type": "integer"
+        },
+        "createdBy": {
+            "type": "integer",
+            "description": "1 - By himself via register. 2- By admin via create user"
+        },
+        "createdByUid": {
+            "type": "integer"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        },
+        "achInfo": {
+            "type": "object",
+            "properties": {
+                "achNumber": {
+                    "type": "string"
+                },
+                "achRoutingNumber": {
+                    "type": "string"
+                },
+                "achType": {
+                    "type": "integer"
+                },
+                "achFullName": {
+                    "type": "string"
+                }
+            }
+        },
+        "newEmail": {
+            "type": "boolean"
+        },
+        "permissions": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "example": "can_user_update, can_user_view"
+            }
+        },
+        "warehouseBinId": {
+            "type": "integer",
+            "nullable": true
+        }
+    }
+}

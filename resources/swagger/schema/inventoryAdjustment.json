@@ -1,0 +1,59 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "images": {
+            "type": "array",
+            "$ref": "?schema=image"
+        },
+        "isActive": {
+            "type": "boolean"
+        },
+        "title": {
+            "type": "string"
+        },
+        "cost": {
+            "type": "number"
+        },
+        "totalCost": {
+            "type": "number"
+        },
+        "quantity": {
+            "type": "integer"
+        },
+        "upc": {
+            "type": "string"
+        },
+        "notes": {
+            "type": "string"
+        },
+        "warehouseId": {
+            "type": "string"
+        },
+        "createdBy": {
+            "type": "object",
+            "properties": {
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

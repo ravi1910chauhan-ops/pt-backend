@@ -1,0 +1,354 @@
+{
+    "get": {
+        "summary": "Invoice list",
+        "tags": [
+            "Invoice"
+        ],
+        "operationId": "invoicesIndex",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            },
+            {
+              "in": "query",
+              "name": "sort",
+              "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+              "schema": {
+                "type": "string",
+                "enum": [
+                    "id",
+                    "-id",
+                    "createdAt",
+                    "-createdAt",
+                    "buyer",
+                    "-buyer",
+                    "warehouseId",
+                    "-warehouseId",
+                    "itemsCount",
+                    "-itemsCount",
+                    "itemsQuantity",
+                    "-itemsQuantity",
+                    "total",
+                    "-total",
+                    "dueDate",
+                    "-dueDate",
+                    "sellercloudNumber",
+                    "-sellercloudNumber",
+                    "status",
+                    "-status",
+                    "notes",
+                    "-notes"
+                ]
+              }
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Search"
+            },
+            {
+                "in": "query",
+                "name": "createdDate",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "warehouse",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Filter by warehouse"
+            },
+            {
+                "in": "query",
+                "name": "wholesalerId",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Filter by wholesalerId"
+            },
+            {
+                "in": "query",
+                "name": "createdByUid",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Filter by createdByUid"
+            },
+            {
+                "in": "query",
+                "name": "tracking",
+                "schema": {
+                    "type": "bool"
+                },
+                "required": false,
+                "description": "Filter by tracking"
+            },
+            {
+                "in": "query",
+                "name": "serials",
+                "schema": {
+                    "type": "bool"
+                },
+                "required": false,
+                "description": "Filter by serials"
+            },
+            {
+                "in": "query",
+                "name": "notes",
+                "schema": {
+                    "type": "bool"
+                },
+                "required": false,
+                "description": "Filter by notes"
+            },
+            {
+                "in": "query",
+                "name": "sellercloud",
+                "schema": {
+                    "type": "bool"
+                },
+                "required": false,
+                "description": "Filter by sellercloud"
+            },
+            {
+                "in": "query",
+                "name": "dueDate",
+                "description": "Created dueDate filter",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=invoice"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "post": {
+        "summary": "Invoice create",
+        "tags": [
+            "Invoice"
+        ],
+        "operationId": "invoiceCreate",
+        "responses": {
+            "201": {
+                "description": "Created",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status201"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=invoice"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "204": {
+                "description": "No content",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status204"
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "?schema=createInvoice"
+                    }
+                }
+            }
+        }
+    },
+    "delete": {
+        "summary": "Invoice delete",
+        "tags": [
+            "Invoice"
+        ],
+        "operationId": "invoiceDelete",
+        "responses": {
+            "204": {
+                "description": "No content",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status204"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status404"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "type": "object",
+    "properties": {
+        "trackingNumber": {
+            "type": "string"
+        },
+        "orderNumber": {
+            "type": "string"
+        },
+        "orderAmount": {
+            "type": "number"
+        },
+        "notes": {
+            "type": "string"
+        }
+    }
+}

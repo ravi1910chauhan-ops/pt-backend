@@ -1,0 +1,70 @@
+{
+    "type": "object",
+    "properties": {
+        "step": {
+            "type": "integer",
+            "description": "min: 1, max:5. Required"
+        },
+        "warehouseId": {
+            "type": "integer",
+            "description": "Internal system warehouse id, always required"
+        },
+        "deliveryMethod": {
+            "type": "integer",
+            "description": "1 - Drop off, 2 - Ship direct. Always required"
+        },
+        "overrideNoTracking": {
+            "type": "boolean",
+            "description": "Required if step > 1"
+        },
+        "trackingNumbers": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            },
+            "description": "IDs of tracking numbers in system. Required if step > 1 and overrideNoTracking is false"
+        },
+        "overrideNoBuyer": {
+            "type": "boolean",
+            "description": "Required if step > 2"
+        },
+        "buyerId": {
+            "type": "integer",
+            "description": "User ID with buyer role. Required if step > 2 and overrideNoBuyer is false"
+        },
+        "overrideNoItems": {
+            "type": "boolean",
+            "description": "Required if step > 3"
+        },
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "itemId": {
+                        "type": "integer"
+                    },
+                    "quantity": {
+                        "type": "integer"
+                    },
+                    "cost": {
+                        "type": "number"
+                    },
+                    "commission": {
+                        "type": "number"
+                    },
+                    "serials": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            }
+        },
+        "notes": {
+            "type": "string",
+            "description": "Required if step > 4 and receipt status is unverified"
+        }
+    }
+}

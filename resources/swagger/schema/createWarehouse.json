@@ -1,0 +1,29 @@
+{
+    "type": "object",
+    "properties": {
+        "warehouseId": {
+            "type": "string"
+        },
+        "wholesale": {
+            "type": "boolean"
+        },
+        "address": {
+            "type": "string"
+        },
+        "apt": {
+            "type": "string"
+        },
+        "city": {
+            "type": "string"
+        },
+        "state": {
+            "type": "string"
+        },
+        "country": {
+            "type": "string"
+        },
+        "zip": {
+            "type": "integer"
+        }
+    }
+}

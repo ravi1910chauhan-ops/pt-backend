@@ -1,0 +1,67 @@
+before_script:
+  - rm -fr /var/www/html
+  - test -e /usr/local/etc/php/conf.d && cp ./dev/docker/php/conf.d/custom.ini /usr/local/etc/php/conf.d/custom.ini
+
+stages:
+  - prod
+  - archive
+
+pointsmaker-prod:build:
+  stage: prod
+  when: manual
+  image: ${RUNNER_ECR_SRC_TAG}:docker
+  variables:
+    AWS_ACCESS_KEY_ID: ""
+    AWS_SECRET_ACCESS_KEY: ""
+    AWS_DEFAULT_REGION: "${RUNNER_AWS_DEFAULT_REGION}"
+  script:
+    - . ./.gitlab-ci/build.sh
+  dependencies: []
+  tags:
+    - pointsmaker-deploy-prod
+  only:
+    - master
+    - tags
+
+pointsmaker-prod:deploy:
+  stage: prod
+  when: manual
+  image: ${RUNNER_ECR_SRC_TAG}:ecs-deploy
+  variables:
+    AWS_ACCESS_KEY_ID: ""
+    AWS_SECRET_ACCESS_KEY: ""
+    AWS_DEFAULT_REGION: "${RUNNER_AWS_DEFAULT_REGION}"
+  script:
+    - . ./.gitlab-ci/migrations.sh
+    - . ./.gitlab-ci/deploy.sh
+  artifacts:
+    paths:
+      - migrations.log
+    when: always
+    expire_in: 7 days
+  dependencies: []
+  tags:
+    - pointsmaker-deploy-prod
+  only:
+    - master
+    - tags
+  environment:
+    name: pointsmaker-prod
+    url: https://dealhocker.com/
+
+pointsmaker-archive:build:
+  stage: archive
+  when: manual
+  image: ${RUNNER_ECR_SRC_TAG}:docker
+  variables:
+    AWS_ACCESS_KEY_ID: ""
+    AWS_SECRET_ACCESS_KEY: ""
+    AWS_DEFAULT_REGION: "${RUNNER_AWS_DEFAULT_REGION}"
+  script:
+    - . ./.gitlab-ci/build-archive.sh
+  dependencies: []
+  tags:
+    - pointsmaker-deploy-prod
+  only:
+    - master
+    - tags

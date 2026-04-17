@@ -1,0 +1,69 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "warehouseId": {
+            "type": "string"
+        },
+        "default": {
+            "type": "boolean"
+        },
+        "private": {
+            "type": "boolean"
+        },
+        "virtual": {
+            "type": "boolean"
+        },
+        "wholesale": {
+            "type": "boolean"
+        },
+        "defaultWholesale": {
+            "type": "boolean"
+        },
+        "totalItems": {
+            "type": "integer"
+        },
+        "totalCost": {
+            "type": "number"
+        },
+        "address": {
+            "type": "string"
+        },
+        "apt": {
+            "type": "string"
+        },
+        "city": {
+            "type": "string"
+        },
+        "state": {
+            "type": "string"
+        },
+        "country": {
+            "type": "string"
+        },
+        "zip": {
+            "type": "integer"
+        },
+        "status": {
+            "type": "integer",
+            "description": "1 - Enabled, 2 - Disabled"
+        },
+        "canBeDeleted": {
+            "type": "bool"
+        },
+        "canBeDefault": {
+            "type": "bool"
+        },
+        "canBeDefaultWholesale": {
+            "type": "bool"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

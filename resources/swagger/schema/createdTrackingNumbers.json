@@ -1,0 +1,22 @@
+
+
+{
+    "type": "object",
+    "properties": {
+        "created": {
+            "type": "array",
+            "items": {
+                "$ref": "?schema=trackingNumber"
+            }
+        },
+        "errors": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                }
+            }
+        }
+    }
+}
+

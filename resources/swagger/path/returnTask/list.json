@@ -1,0 +1,452 @@
+{
+    "get": {
+        "summary": "Return task list",
+        "tags": [
+            "Return Task"
+        ],
+        "operationId": "returnIndex",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            },
+            {
+                "in": "query",
+                "name": "sort",
+                "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "id",
+                        "-id",
+                        "sku",
+                        "-sku",
+                        "warehouse",
+                        "-warehouse",
+                        "ticketId",
+                        "-ticketId",
+                        "receiptId",
+                        "-receiptId",
+                        "createdAt",
+                        "-createdAt",
+                        "updatedAt",
+                        "-updatedAt",
+                        "createdBy",
+                        "-createdBy",
+                        "status",
+                        "-status"
+                    ]
+                }
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "description": "Return task search",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_search",
+                "description": "Search filter by sku and upc",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_sku",
+                "description": "Search by sku",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_upc",
+                "description": "Search by upc",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_warehouseId",
+                "description": "Filter by warehouse id (system id)",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_itemIds",
+                "description": "Filter by item ids (array)",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_status",
+                "description": "Filter by item status",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasCost",
+                "description": "Filter by cost value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasPrice",
+                "description": "Filter by price value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasCommission",
+                "description": "Filter by commission value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasUpc",
+                "description": "Filter by upc value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasAsin",
+                "description": "Filter by asin value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasModel",
+                "description": "Filter by model value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasBrand",
+                "description": "Filter by brand value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_serialRequired",
+                "description": "Filter by serial required value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_sellercloud",
+                "description": "Filter by sellercloud sync flag value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasInventory",
+                "description": "Filter by inventory value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasReceipts",
+                "description": "Filter by receipts value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_hasInvoices",
+                "description": "Filter by invoices value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_createdAt",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "items_receivingDate",
+                "description": "Receiving Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "id",
+                "description": "Filter by id",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdBy",
+                "description": "Filter by created by user",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "returnTaskId",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Filter by return task ids. Could be delimited with comma"
+            },
+            {
+                "in": "query",
+                "name": "buyerId",
+                "description": "Filter by buyer id",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "status",
+                "description": "Filter by status",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "type",
+                "description": "Filter by type",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "warehouseIds",
+                "description": "Filter by warehouse ids",
+                "schema": {
+                    "type": "string",
+                    "description": "system warehouse ids. ex: 1,2,3"
+                }
+            },
+            {
+                "in": "query",
+                "name": "ticket",
+                "description": "Filter by ticket",
+                "schema": {
+                    "type": "boolean",
+                    "description": "true or false"
+                }
+            },
+            {
+                "in": "query",
+                "name": "tracking",
+                "description": "Filter by tracking number",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "rmaTracking",
+                "description": "Filter by RMA tracking number",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdAt",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "updatedAt",
+                "description": "Updated at filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=returnTask"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "post": {
+        "summary": "Return task create",
+        "tags": [
+            "Return Task"
+        ],
+        "operationId": "returnCreate",
+        "responses": {
+            "201": {
+                "description": "Created",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status201"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=returnTask"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "204": {
+                "description": "No content",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status204"
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "?schema=createReturnTask"
+                    }
+                }
+            }
+        }
+    }
+}

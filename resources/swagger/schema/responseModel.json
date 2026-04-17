@@ -1,0 +1,22 @@
+{
+    "type": "object",
+    "required": [
+        "code",
+        "status",
+        "message"
+    ],
+    "properties": {
+        "code": {
+            "type": "string"
+        },
+        "status": {
+            "type": "string"
+        },
+        "message": {
+            "type": "string"
+        },
+        "result": {
+            "type": "object"
+        }
+    }
+}

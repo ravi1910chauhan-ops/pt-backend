@@ -1,0 +1,21 @@
+{
+    "allOf": [
+        {
+            "$ref": "?schema=responseModel"
+        },
+        {
+            "title": "201 Created",
+            "properties": {
+                "code": {
+                    "example": "201"
+                },
+                "status": {
+                    "example": "success"
+                },
+                "message": {
+                    "example": "Created"
+                }
+            }
+        }
+    ]
+}

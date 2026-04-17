@@ -1,0 +1,101 @@
+{
+    "get": {
+        "summary": "Check UPC code on third-party API",
+        "tags": [
+            "Item"
+        ],
+        "operationId": "checkUpc",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "upc",
+                "schema": {
+                    "type": "string"
+                },
+                "required": true,
+                "description": "UPC code"
+            },
+            {
+                "in": "query",
+                "name": "withImage",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Is image must be processed"
+            },
+            {
+                "in": "query",
+                "name": "generateSku",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Sku must be generated?"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "$ref": "?schema=upcCode"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            },
+            "503": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status503"
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

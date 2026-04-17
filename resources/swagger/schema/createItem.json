@@ -1,0 +1,17 @@
+{
+    "type": "object",
+    "properties": {
+        "upc": {
+            "type": "string"
+        },
+        "title": {
+            "type": "string"
+        },
+        "sku": {
+            "type": "string"
+        },
+        "cost": {
+            "type": "number"
+        }
+    }
+}

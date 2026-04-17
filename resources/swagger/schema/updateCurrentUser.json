@@ -1,0 +1,50 @@
+{
+    "type": "object",
+    "properties": {
+        "firstName": {
+            "type": "string"
+        },
+        "lastName": {
+            "type": "string"
+        },
+        "businessName": {
+            "type": "string"
+        },
+        "dateOfBirth": {
+            "type": "string"
+        },
+        "socialSecurity": {
+            "type": "string"
+        },
+        "address": {
+            "type": "string"
+        },
+        "address2": {
+            "type": "string"
+        },
+        "apt": {
+            "type": "integer"
+        },
+        "city": {
+            "type": "string"
+        },
+        "state": {
+            "type": "string"
+        },
+        "country": {
+            "type": "string"
+        },
+        "zip": {
+            "type": "integer"
+        },
+        "cellPhone": {
+            "type": "string"
+        },
+        "workPhone": {
+            "type": "string"
+        },
+        "notificationsReceiving": {
+            "type": "boolean"
+        }
+    }
+}

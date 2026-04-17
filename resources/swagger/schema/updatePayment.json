@@ -1,0 +1,68 @@
+{
+    "type": "object",
+    "properties": {
+        "userId": {
+            "type": "integer"
+        },
+        "type": {
+            "type": "integer",
+            "description": "1 - ACH, 2 - CHECK, 3 - ECHECK"
+        },
+        "receiptId": {
+            "type": "integer"
+        },
+        "status": {
+            "type": "integer",
+            "description": "1 - requested, 2 - processing, 3 - sent, 4 - hold, 5 - void "
+        },
+        "amount": {
+            "type": "number"
+        },
+        "address": {
+            "type": "string"
+        },
+        "address2": {
+            "type": "string"
+        },
+        "apt": {
+            "type": "string"
+        },
+        "city": {
+            "type": "string"
+        },
+        "state": {
+            "type": "string"
+        },
+        "zip": {
+            "type": "integer"
+        },
+        "echeckEmail": {
+            "type": "string"
+        },
+        "payToFullName": {
+            "type": "string"
+        },
+        "memo": {
+            "type": "string"
+        },
+        "achNumber": {
+            "type": "string"
+        },
+        "routingNumber": {
+            "type": "string"
+        },
+        "achType": {
+            "type": "string",
+            "description": "1 - CHECKING, 2 - SAVING"
+        },
+        "achFullName": {
+            "type": "string"
+        },
+        "notes": {
+            "type": "string"
+        },
+        "checkNumber": {
+            "type": "string"
+        }
+    }
+}

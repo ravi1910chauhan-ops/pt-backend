@@ -1,0 +1,38 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "uid": {
+            "type": "integer"
+        },
+        "firstName": {
+            "type": "string"
+        },
+        "lastName": {
+            "type": "string"
+        },
+        "businessName": {
+            "type": "string"
+        },
+        "email": {
+            "type": "string"
+        },
+        "sku": {
+            "type": "string"
+        },
+        "upc": {
+            "type": "string"
+        },
+        "trackingNumber": {
+            "type": "string"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "entity": {
+            "type": "string"
+        }
+    }
+}

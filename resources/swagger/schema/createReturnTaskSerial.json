@@ -1,0 +1,8 @@
+{
+    "type": "object",
+    "properties": {
+        "serial": {
+            "type": "string"
+        }
+    }
+}

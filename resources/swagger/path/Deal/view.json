@@ -1,0 +1,33 @@
+{
+    "get": {
+        "summary": "Get details of a deal",
+        "tags": ["Deal"],
+        "operationId": "getDeal",
+        "parameters": [
+            {
+                "in": "path",
+                "name": "id",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": true,
+                "description": "The ID of the deal"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Successful response",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                { "$ref": "?schema=status200" },
+                                { "properties": { "result": { "$ref": "?schema=deal" } } }
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

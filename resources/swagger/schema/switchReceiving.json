@@ -1,0 +1,12 @@
+{
+    "type": "object",
+    "properties": {
+        "property": {
+            "type": "integer",
+            "description": "1 - Void, 2 - Active"
+        },
+        "value": {
+            "type": "boolean"
+        }
+    }
+}

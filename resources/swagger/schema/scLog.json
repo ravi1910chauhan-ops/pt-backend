@@ -1,0 +1,32 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "entity_id": {
+            "type": "integer"
+        },
+        "status": {
+            "type": "integer"
+        },
+        "entity": {
+            "type": "integer"
+        },
+        "sync": {
+            "type": "integer"
+        },
+        "method": {
+            "type": "integer"
+        },
+        "info": {
+            "type": "string"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

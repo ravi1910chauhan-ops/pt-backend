@@ -1,0 +1,21 @@
+{
+    "allOf": [
+        {
+            "$ref": "?schema=responseModel"
+        },
+        {
+            "title": "500 Internal Server Error",
+            "properties": {
+                "code": {
+                    "example": "500"
+                },
+                "status": {
+                    "example": "error"
+                },
+                "message": {
+                    "example": "Internal Server Error"
+                }
+            }
+        }
+    ]
+}

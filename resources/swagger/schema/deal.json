@@ -1,0 +1,54 @@
+{
+    "type": "object",
+    "properties": {
+        "deal_id": {
+            "type": "string",
+            "description": "UUID of the deal"
+        },
+        "title": {
+            "type": "string",
+            "description": "Title of the deal"
+        },
+        "cost": {
+            "type": "number",
+            "description": "Cost of the deal"
+        },
+        "commission": {
+            "type": "number",
+            "description": "Commission associated with the deal"
+        },
+        "in_store": {
+            "type": "boolean",
+            "description": "Indicates if the deal is available in-store"
+        },
+        "on_sale": {
+            "type": "boolean",
+            "description": "Indicates if the deal is currently on sale"
+        },
+        "location": {
+            "type": "string",
+            "description": "Location associated with the deal"
+        },
+        "start_date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Start date of the deal in ISO 8601 format"
+        },
+        "end_date": {
+            "type": "string",
+            "format": "date-time",
+            "description": "End date of the deal in ISO 8601 format"
+        },
+        "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the deal was created"
+        },
+        "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Timestamp when the deal was last updated"
+        }
+    },
+    "required": ["deal_id", "title", "cost", "commission", "in_store", "on_sale", "location", "start_date", "end_date", "created_at", "updated_at"]
+}

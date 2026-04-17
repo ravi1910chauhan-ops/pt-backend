@@ -1,0 +1,348 @@
+{
+    "get": {
+        "summary": "Tracking number list",
+        "tags": [
+            "Tracking number"
+        ],
+        "operationId": "userTrackingNumberIndex",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            },
+            {
+                "in": "query",
+                "name": "showAll",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Show all tracking numbers (with TN created by receiver, admin, manager)"
+            },
+            {
+                "in": "query",
+                "name": "trackingNumber",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Search by tracking number"
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Search by tracking number"
+            },
+            {
+              "in": "query",
+              "name": "sort",
+              "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+              "schema": {
+                "type": "string",
+                "enum": [
+                    "id",
+                    "-id",
+                    "createdAt",
+                    "-createdAt",
+                    "trackingNumber",
+                    "-trackingNumber",
+                    "received",
+                    "-received",
+                    "verified",
+                    "-verified",
+                    "errors",
+                    "-errors",
+                    "reward",
+                    "-reward",
+                    "rejected",
+                    "-rejected",
+                    "createdBy",
+                    "-createdBy"
+                ]
+              }
+            },
+            {
+                "in": "query",
+                "name": "received",
+                "description": "Filter by received flag",
+                "schema": {
+                    "type": "bool"
+                }
+            },
+            {
+                "in": "query",
+                "name": "verified",
+                "description": "Filter by verified flag",
+                "schema": {
+                    "type": "bool"
+                }
+            },
+            {
+                "in": "query",
+                "name": "errors",
+                "description": "Filter by errors flag",
+                "schema": {
+                    "type": "bool"
+                }
+            },
+            {
+                "in": "query",
+                "name": "reward",
+                "description": "Filter by reward flag",
+                "schema": {
+                    "type": "bool"
+                }
+            },
+            {
+                "in": "query",
+                "name": "rejected",
+                "description": "Filter by rejected flag",
+                "schema": {
+                    "type": "bool"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdByUid",
+                "description": "Filter by created by userId",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdDate",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "receivingDate",
+                "description": "Receiving Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "otp",
+                "description": "Filter by otp",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=trackingNumber"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "delete": {
+        "summary": "Tracking number delete",
+        "tags": [
+            "Tracking number"
+        ],
+        "operationId": "trackingNumberDelete",
+        "responses": {
+            "204": {
+                "description": "No content",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status204"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status404"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "post": {
+        "summary": "Tracking number create",
+        "tags": [
+            "Tracking number"
+        ],
+        "operationId": "trackingNumberCreate",
+        "responses": {
+            "200": {
+                "description": "Created",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status201"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "$ref": "?schema=createdTrackingNumbers"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "?schema=createTrackingNumber"
+                    }
+                }
+            }
+        }
+    }
+}

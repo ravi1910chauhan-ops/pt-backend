@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<ruleset name="Laravel">
+    <description>Rules for standard PHP projects</description>
+
+    <!-- Security Code Reviews Rules -->
+    <!-- Global properties -->
+    <!-- Please note that not every sniff uses them and they can be overwritten by rule -->
+    <!-- Paranoya mode: Will generate more alerts but will miss less vulnerabilites. Good for assisting manual code review. -->
+    <config name="ParanoiaMode" value="0"/>
+
+    <!-- BadFunctions -->
+    <!-- PHP functions that can lead to security issues -->
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.Asserts"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.Backticks"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.CryptoFunctions"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.EasyRFI"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.EasyXSS">
+        <properties>
+        </properties>
+    </rule>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.ErrorHandling"/>
+
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.FringeFunctions"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.FunctionHandlingFunctions">
+    </rule>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.Mysqli"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.NoEvals"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.Phpinfos"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.PregReplace"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.SQLFunctions"/>
+    <rule ref="PHPCS_SecurityAudit.BadFunctions.SystemExecFunctions"/>
+
+    <!-- CVE -->
+    <!-- Entries from CVE database from vendor PHP and bugs.php.net -->
+    <rule ref="PHPCS_SecurityAudit.CVE.20132110"/>
+    <rule ref="PHPCS_SecurityAudit.CVE.20134113"/>
+
+    <!-- Misc -->
+    <rule ref="PHPCS_SecurityAudit.Misc.BadCorsHeader"/>
+    <rule ref="PHPCS_SecurityAudit.Misc.IncludeMismatch">
+    </rule>
+</ruleset>
+

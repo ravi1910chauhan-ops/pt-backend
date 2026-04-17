@@ -1,0 +1,53 @@
+{
+    "code": "OK",
+    "total": 1,
+    "offset": 0,
+    "items": [
+        {
+            "ean": "0190198764690",
+            "title": "Test - Airpods with Wireless Charging Case - White",
+            "description": "AirPods are breakthrough headphones that reinvent the wireless experience, making it effortless and magical. Automatically on and always connected, AirPods are ready to go whenever you are. Powered by the new custom Apple H1 headphone chip, the new AirPods feature up to two times faster switching between devices,1 provide hands-free \"Hey Siri,\"2 and are available with the standard charging case or new Wireless Charging Case. And high-quality, efficient wireless combined with beamforming, voice-d",
+            "upc": "190198764690",
+            "brand": "Apple",
+            "model": "MRXJ2AM/A",
+            "color": "Gold",
+            "size": "",
+            "dimension": "",
+            "weight": "3.7 lb",
+            "category": "Electronics > Audio > Audio Components > Headphones & Headsets",
+            "currency": "CAD",
+            "lowest_recorded_price": 1,
+            "highest_recorded_price": 14499.99,
+            "images": [],
+            "offers": [
+                {
+                    "merchant": "Newegg Canada",
+                    "domain": "Newegg Canada",
+                    "title": "Apple AirPods 2 2nd Gen (2019) with Wireless Charging Case - White MRXJ2AM/A *New Factory Sealed*",
+                    "currency": "CAD",
+                    "list_price": "",
+                    "price": 313.98,
+                    "shipping": "Free Shipping",
+                    "condition": "New",
+                    "availability": "Out of Stock",
+                    "link": "https://www.upcitemdb.com/norob/alink/?id=y2w2x2x213y2c464x2&tid=1&seq=1637755661&plt=660957fa546d878bf3d8de459c52575a",
+                    "updated_t": 1610675614
+                },
+                {
+                    "merchant": "Staples",
+                    "domain": "staples.com",
+                    "title": "Apple AirPods Bluetooth Headphones with Wireless Charging Case, White (MRXJ2AM/A)",
+                    "currency": "",
+                    "list_price": "",
+                    "price": 199,
+                    "shipping": "",
+                    "condition": "New",
+                    "availability": "",
+                    "link": "https://www.upcitemdb.com/norob/alink/?id=x2x243x213438454q2&tid=1&seq=1637755661&plt=388606b337ad05100ecf8ada1ab13fc1",
+                    "updated_t": 1580117618
+                }
+            ],
+            "elid": "224703067079"
+        }
+    ]
+}

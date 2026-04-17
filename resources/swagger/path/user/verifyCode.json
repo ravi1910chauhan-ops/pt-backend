@@ -1,0 +1,71 @@
+{
+    "post": {
+        "security": [],
+        "summary": "Verify user code",
+        "tags": [
+            "AnyBody"
+        ],
+        "operationId": "userCheckVerificationCode",
+        "description": "phone or email field is required",
+        "responses": {
+            "201": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status201"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "$ref": "?schema=token"
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "email": {
+                                "type": "string",
+                                "description": "E-mail Minimum 2, maximum 255 characters"
+                            },
+                            "phone": {
+                                "type": "string",
+                                "description": "Phone, maximum 255 characters"
+                            },
+                            "code": {
+                                "type": "integer",
+                                "description": "Code, example 314531"
+                            },
+                            "timeOffset": {
+                                "type": "integer",
+                                "description": "User timezone offset in minutes"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

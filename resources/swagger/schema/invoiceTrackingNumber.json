@@ -1,0 +1,32 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "trackingNumber": {
+            "type": "string"
+        },
+        "courierLogo": {
+            "type": "string"
+        },
+        "invoiceId": {
+            "type": "integer"
+        },
+        "shippingDate": {
+            "type": "integer"
+        },
+        "receivedDate": {
+            "type": "integer"
+        },
+        "deliveredDate": {
+            "type": "integer"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

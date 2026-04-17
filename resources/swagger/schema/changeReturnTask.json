@@ -1,0 +1,9 @@
+{
+    "type": "object",
+    "properties": {
+        "status": {
+            "type": "integer",
+            "description": "2 - hold, 3 - ticket, 4 - label, 5 - void, 6 - sent, 7 - discard, 8 - add"
+        }
+    }
+}

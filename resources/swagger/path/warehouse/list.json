@@ -1,0 +1,301 @@
+{
+    "get": {
+        "summary": "Warehouse list",
+        "tags": [
+            "Warehouse"
+        ],
+        "operationId": "userWarehousendex",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items. Pass value less then 0 (ex. -1) to get list without pagination"
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "schema": {
+                    "type": "string"
+                },
+                "required": false,
+                "description": "Search by warehouse ID"
+            },
+            {
+                "in": "query",
+                "name": "onlyEnabled",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter warehouse by status, gives only enabled. Send true to activate"
+            },
+            {
+              "in": "query",
+              "name": "sort",
+              "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+              "schema": {
+                "type": "string",
+                "enum": [
+                  "id",
+                  "-id",
+                  "warehouseId",
+                  "-warehouseId"
+                ]
+              }
+            },
+            {
+                "in": "query",
+                "name": "createdDate",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasDefault",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter warehouse has default"
+            },
+            {
+                "in": "query",
+                "name": "hasWholesale",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter warehouse has wholesale"
+            },
+            {
+                "in": "query",
+                "name": "hasDefaultWholesale",
+                "schema": {
+                    "type": "boolean"
+                },
+                "required": false,
+                "description": "Filter warehouse has default wholesale"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=warehouse"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "post": {
+        "summary": "Warehouse create",
+        "tags": [
+            "Warehouse"
+        ],
+        "operationId": "warehouseCreate",
+        "responses": {
+            "201": {
+                "description": "Created",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status201"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=warehouse"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status404"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "?schema=createWarehouse"
+                    }
+                }
+            }
+        }
+    },
+    "delete": {
+        "summary": "Warehouse delete",
+        "tags": [
+            "Warehouse"
+        ],
+        "operationId": "warehouseDelete",
+        "responses": {
+            "204": {
+                "description": "No content",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status204"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status404"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

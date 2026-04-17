@@ -1,0 +1,31 @@
+{
+    "type": "object",
+    "properties": {
+        "buyerId": {
+            "type": "integer"
+        },
+        "typeIds": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            },
+            "description": "IDs of ticket types."
+        },
+        "title": {
+            "type": "string"
+        },
+        "description": {
+            "type": "string"
+        },
+        "priority": {
+            "type": "integer"
+        },
+        "fileIds": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            },
+            "description": "IDs of uploaded files."
+        }
+    }
+}

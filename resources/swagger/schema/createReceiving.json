@@ -1,0 +1,74 @@
+{
+    "type": "object",
+    "properties": {
+        "receiptType": {
+            "type": "integer",
+            "description": "1 - Purchase order, 2 - Receiving (default). Always required"
+        },
+        "status": {
+            "type": "integer",
+            "description": "1 - Verified, 2 - Unverified. Always required"
+        },
+        "manualStatus": {
+            "type": "boolean"
+        },
+        "warehouseId": {
+            "type": "integer",
+            "description": "Internal system warehouse id, always required"
+        },
+        "deliveryMethod": {
+            "type": "integer",
+            "description": "1 - Drop off, 2 - Ship direct. Always required"
+        },
+        "trackingNumbers": {
+            "type": "array",
+            "items": {
+                "type": "integer"
+            },
+            "description": "Array of tracking numbers Id's in system. Always required"
+        },
+        "buyerId": {
+            "type": "integer",
+            "description": "User ID with buyer role. Always required"
+        },
+        "void": {
+            "type": "boolean"
+        },
+        "active": {
+            "type": "boolean"
+        },
+        "items": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "itemId": {
+                        "type": "integer"
+                    },
+                    "quantity": {
+                        "type": "integer"
+                    },
+                    "receivedQuantity": {
+                        "type": "integer"
+                    },
+                    "cost": {
+                        "type": "number"
+                    },
+                    "commission": {
+                        "type": "number"
+                    },
+                    "serials": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    }
+                }
+            }
+        },
+        "notes": {
+            "type": "string",
+            "description": "Required if status field in request is 2 (unverified)"
+        }
+    }
+}

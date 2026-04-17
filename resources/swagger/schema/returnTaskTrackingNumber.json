@@ -1,0 +1,14 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "trackingNumber": {
+            "type": "string"
+        },
+        "courierLogo": {
+            "type": "string"
+        }
+    }
+}

@@ -1,0 +1,38 @@
+{
+    "post": {
+        "summary": "Send phone verification code",
+        "tags": [
+            "User"
+        ],
+        "operationId": "userSendPhoneVerificationCode",
+        "responses": {
+            "201": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status204"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            },
+            "429": {
+                "description": "Too many attemps"
+            }
+        }
+    }
+}

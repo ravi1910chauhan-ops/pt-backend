@@ -1,0 +1,21 @@
+{
+    "allOf": [
+        {
+            "$ref": "?schema=responseModel"
+        },
+        {
+            "title": "503 Service Unavailable",
+            "properties": {
+                "code": {
+                    "example": "503"
+                },
+                "status": {
+                    "example": "error"
+                },
+                "message": {
+                    "example": "Service Unavailable"
+                }
+            }
+        }
+    ]
+}

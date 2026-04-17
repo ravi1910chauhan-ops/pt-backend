@@ -1,0 +1,416 @@
+{
+    "get": {
+        "summary": "Item list",
+        "tags": [
+            "Item"
+        ],
+        "operationId": "itemList",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Pagination page"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer"
+                },
+                "required": false,
+                "description": "Per page items"
+            },
+            {
+                "in": "query",
+                "name": "sort",
+                "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+                "schema": {
+                    "type": "string",
+                    "enum": [
+                        "title",
+                        "-title",
+                        "sku",
+                        "-sku",
+                        "created",
+                        "-created",
+                        "upc",
+                        "-upc",
+                        "cost",
+                        "-cost",
+                        "status",
+                        "-status",
+                        "inventory",
+                        "-inventory"
+                    ]
+                }
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "description": "Search filter by sku and upc",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "sku",
+                "description": "Search by sku",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "upc",
+                "description": "Search by upc",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "status",
+                "description": "Filter by status",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "warehouseId",
+                "description": "Filter by warehouse id (system id)",
+                "schema": {
+                    "type": "integer"
+                }
+            },
+            {
+                "in": "query",
+                "name": "itemIds",
+                "description": "Filter by item ids (array)",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasCost",
+                "description": "Filter by cost value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasPrice",
+                "description": "Filter by price value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasCommission",
+                "description": "Filter by commission value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasUpc",
+                "description": "Filter by upc value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasAsin",
+                "description": "Filter by asin value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasModel",
+                "description": "Filter by model value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasBrand",
+                "description": "Filter by brand value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "serialRequired",
+                "description": "Filter by serial required value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "sellercloud",
+                "description": "Filter by sellercloud sync flag value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasInventory",
+                "description": "Filter by inventory value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasReceipts",
+                "description": "Filter by receipts value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "hasInvoices",
+                "description": "Filter by invoices value",
+                "schema": {
+                    "type": "boolean"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdAt",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "receivingDate",
+                "description": "Receiving Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "receiveByDate",
+                "description": "Receive By Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=itemList"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    },
+    "post": {
+        "summary": "Item create",
+        "tags": [
+            "Item"
+        ],
+        "operationId": "itemCreate",
+        "responses": {
+            "201": {
+                "description": "Created",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status201"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=item"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "$ref": "?schema=createItem"
+                    }
+                }
+            }
+        }
+    },
+    "delete": {
+        "summary": "Item delete",
+        "tags": [
+            "Item"
+        ],
+        "operationId": "itemDelete",
+        "responses": {
+            "204": {
+                "description": "No content",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status204"
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            },
+            "404": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status404"
+                        }
+                    }
+                }
+            },
+            "422": {
+                "description": "Validation Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status422"
+                        }
+                    }
+                }
+            }
+        },
+        "requestBody": {
+            "content": {
+                "application/json": {
+                    "schema": {
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "integer"
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

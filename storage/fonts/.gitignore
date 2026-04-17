@@ -1,0 +1,9 @@
+# Ignore everything
+*
+
+# But not these files
+!.gitignore
+!CutiveMono-Regular.ttf
+!Helvetica-Bold.afm
+!Helvetica.afm
+!Times-Roman.afm

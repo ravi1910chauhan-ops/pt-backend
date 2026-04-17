@@ -1,0 +1,52 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "createdBy": {
+            "type": "object",
+            "properties": {
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                }
+            }
+        },
+        "name": {
+            "type": "string"
+        },
+        "fileSize": {
+            "type": "number"
+        },
+        "dbFileSize": {
+            "type": "number"
+        },
+        "fileBackupStatus": {
+            "type": "integer",
+            "description": "1 - New, 2 - In process, 3 - Created, 4 - Restored, 5 - Error"
+        },
+        "dbBackupStatus": {
+            "type": "integer",
+            "description": "1 - New, 2 - In process, 3 - Created, 4 - Restored, 5 - Error"
+        },
+        "status": {
+            "type": "integer",
+            "description": "1 - New, 2 - In process, 3 - Created, 4 - Restored, 5 - Error"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

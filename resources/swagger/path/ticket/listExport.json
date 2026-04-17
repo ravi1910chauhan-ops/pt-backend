@@ -1,0 +1,159 @@
+{
+    "get": {
+        "summary": "Ticket list export",
+        "tags": [
+            "Ticket"
+        ],
+        "operationId": "ticketIndexExport",
+        "parameters": [
+            {
+              "in": "query",
+              "name": "sort",
+              "description": "Sort ordering. You can use order=[-]sortOrder as parameter in Url",
+              "schema": {
+                "type": "string",
+                "enum": [
+                    "id",
+                    "-id",
+                    "title",
+                    "-title",
+                    "buyer",
+                    "-buyer",
+                    "priority",
+                    "-priority",
+                    "status",
+                    "-status",
+                    "modifiedAt",
+                    "-modifiedAt",
+                    "createdAt",
+                    "-createdAt",
+                    "employee",
+                    "-employee",
+                    "lastMessage",
+                    "-lastMessage",
+                    "type",
+                    "-type"
+                ]
+              }
+            },
+            {
+                "in": "query",
+                "name": "search",
+                "description": "Search filter",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "status",
+                "description": "Status filter, separated by comma",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "type",
+                "description": "Type filter, separated by comma",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "priority",
+                "description": "Priority filter, separated by comma",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "buyerIds",
+                "description": "Buyer filter, separated by comma",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "employeeIds",
+                "description": "Employee filter, separated by comma",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "createdDate",
+                "description": "Created Date filter ('timestamp' Or interval 'timestamp,timestamp')",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "files",
+                "description": "Files filter, separated by comma (with files: true; without files: false; with and without files send empty filter value)",
+                "schema": {
+                    "type": "string"
+                }
+            },
+            {
+                "in": "query",
+                "name": "lastMessage",
+                "description": "Last message filter, separated by comma (buyer,employee)",
+                "schema": {
+                    "type": "string"
+                }
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "OK",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                {
+                                    "$ref": "?schema=status200"
+                                },
+                                {
+                                    "properties": {
+                                        "result": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "?schema=ticket"
+                                            }
+                                        }
+                                    }
+                                }
+                            ]
+                        }
+                    }
+                }
+            },
+            "401": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status401"
+                        }
+                    }
+                }
+            },
+            "403": {
+                "description": "Error",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "?schema=status403"
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

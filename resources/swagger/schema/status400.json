@@ -1,0 +1,21 @@
+{
+    "allOf": [
+        {
+            "$ref": "?schema=responseModel"
+        },
+        {
+            "title": "400 Bad Request",
+            "properties": {
+                "code": {
+                    "example": "400"
+                },
+                "status": {
+                    "example": "error"
+                },
+                "message": {
+                    "example": "Bad Request"
+                }
+            }
+        }
+    ]
+}

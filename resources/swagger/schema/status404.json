@@ -1,0 +1,21 @@
+{
+    "allOf": [
+        {
+            "$ref": "?schema=responseModel"
+        },
+        {
+            "title": "401 Not Found",
+            "properties": {
+                "code": {
+                    "example": "404"
+                },
+                "status": {
+                    "example": "error"
+                },
+                "message": {
+                    "example": "Not Found"
+                }
+            }
+        }
+    ]
+}

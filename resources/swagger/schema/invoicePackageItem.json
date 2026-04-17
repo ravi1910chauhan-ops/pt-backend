@@ -1,0 +1,42 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "title": {
+            "type": "string"
+        },
+        "upc": {
+            "type": "string"
+        },
+        "itemId": {
+            "type": "integer"
+        },
+        "images": {
+            "type": "array",
+            "$ref": "?schema=image"
+        },
+        "sku": {
+            "type": "string"
+        },
+        "invoiceId": {
+            "type": "integer"
+        },
+        "quantity": {
+            "type": "integer"
+        },
+        "price": {
+            "type": "number"
+        },
+        "totalPrice": {
+            "type": "number"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

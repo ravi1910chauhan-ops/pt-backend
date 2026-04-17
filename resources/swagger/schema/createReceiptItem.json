@@ -1,0 +1,12 @@
+{
+    "type": "object",
+    "properties": {
+        "upc": {
+            "type": "string"
+        },
+        "sync": {
+            "type": "boolean",
+            "description": "True - item will be synchronized"
+        }
+    }
+}

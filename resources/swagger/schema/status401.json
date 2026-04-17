@@ -1,0 +1,21 @@
+{
+    "allOf": [
+        {
+            "$ref": "?schema=responseModel"
+        },
+        {
+            "title": "401 Unauthorized",
+            "properties": {
+                "code": {
+                    "example": "401"
+                },
+                "status": {
+                    "example": "error"
+                },
+                "message": {
+                    "example": "Unauthorized"
+                }
+            }
+        }
+    ]
+}

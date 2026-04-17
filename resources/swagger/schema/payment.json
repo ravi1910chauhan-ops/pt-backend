@@ -1,0 +1,110 @@
+{
+    "type": "object",
+    "properties": {
+        "id": {
+            "type": "integer"
+        },
+        "buyer": {
+            "type": "object",
+            "properties": {
+                "id": {
+                    "type": "integer"
+                },
+                "uid": {
+                    "type": "integer"
+                },
+                "firstName": {
+                    "type": "string"
+                },
+                "lastName": {
+                    "type": "string"
+                },
+                "email": {
+                    "type": "string"
+                },
+                "wholesaler": {
+                    "type": "boolean"
+                }
+            }
+        },
+        "balance": {
+            "type": "number"
+        },
+        "linkIcon": {
+            "type": "string"
+        },
+        "type": {
+            "type": "string"
+        },
+        "amount": {
+            "type": "number"
+        },
+        "echeckEmail": {
+            "type": "string"
+        },
+        "payToFullName": {
+            "type": "string"
+        },
+        "memo": {
+            "type": "string"
+        },
+        "achAccountNumber": {
+            "type": "string"
+        },
+        "routingNumber": {
+            "type": "string"
+        },
+        "achType": {
+            "type": "string"
+        },
+        "achName": {
+            "type": "string"
+        },
+        "notes": {
+            "type": "string"
+        },
+        "receiptId": {
+            "type": "integer"
+        },
+        "requested": {
+            "type": "integer"
+        },
+        "sent": {
+            "type": "integer"
+        },
+        "address": {
+            "type": "string"
+        },
+        "address2": {
+            "type": "string"
+        },
+        "apt": {
+            "type": "string"
+        },
+        "city": {
+            "type": "string"
+        },
+        "state": {
+            "type": "string"
+        },
+        "zip": {
+            "type": "string"
+        },
+        "checkNumber": {
+            "type": "integer"
+        },
+        "status": {
+            "type": "integer",
+            "description": "1 - requested, 2 - processing, 3 - sent, 4 - hold, 5 - void "
+        },
+        "createdDate": {
+            "type": "integer"
+        },
+        "createdAt": {
+            "type": "integer"
+        },
+        "updatedAt": {
+            "type": "integer"
+        }
+    }
+}

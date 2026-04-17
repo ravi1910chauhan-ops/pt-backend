@@ -1,0 +1,47 @@
+services:
+  web-php:
+    container_name: bmi_php
+    image: 020355339566.dkr.ecr.us-east-1.amazonaws.com/bmi-prod-runner:backend-8.0
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - .:/var/www/html
+      - ./dev/docker/apache2/php/etc/cmd/entrypoint.sh:/entrypoint.sh
+      - ./dev/docker/apache2/php/etc/ssl:/etc/apache2/ssl
+      - ./dev/docker/php/conf.d/custom.ini:/usr/local/etc/php/conf.d/custom.ini
+    working_dir: /var/www/html
+    environment:
+      # Custom user ID and group ID to start
+      # Get auto if not set
+      DCUID: ${DCUID}
+      DCGID: ${DCGID}
+      MAIN_DOMAIN: ${MAIN_DOMAIN}
+      GITHUB_KEY: ${GITHUB_KEY}
+      PHP_IDE_CONFIG: "serverName=${APP_URL}"
+      PHP_XDEBUG_ENABLED: 1 # Set 1 to enable.
+      XDEBUG_MODE: debug
+      XDEBUG_CONFIG: "idekey=PHPSTORM client_host=${XDEBUG_HOST} start_with_request=yes log_level=0"
+    links:
+      - db
+  db:
+    container_name: bmi_db
+    image: mysql:8.0
+    ports:
+      - "${DB_PORT}:3306"
+    volumes:
+      - ./dev/docker/mysql/data:/var/lib/mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_ROOT_HOST: "%"
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    command: "mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci"
+  swagger-ui:
+    image: swaggerapi/swagger-ui
+    environment:
+      API_URL: "${APP_URL}/${API_PREFIX}/swagger/json"
+      PERSIST_AUTHORIZATION: true
+    ports:
+      - "8080:8080"

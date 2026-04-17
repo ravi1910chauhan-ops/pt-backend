@@ -1,0 +1,44 @@
+{
+    "get": {
+        "summary": "List all deals",
+        "tags": ["Deal"],
+        "operationId": "listDeals",
+        "parameters": [
+            {
+                "in": "query",
+                "name": "page",
+                "schema": {
+                    "type": "integer",
+                    "default": 1
+                },
+                "required": false,
+                "description": "Page number for pagination"
+            },
+            {
+                "in": "query",
+                "name": "perPage",
+                "schema": {
+                    "type": "integer",
+                    "default": 10
+                },
+                "required": false,
+                "description": "Number of items per page"
+            }
+        ],
+        "responses": {
+            "200": {
+                "description": "Successful response",
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "allOf": [
+                                { "$ref": "?schema=status200" },
+                                { "properties": { "result": { "$ref": "?schema=dealList" } } }
+                            ]
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

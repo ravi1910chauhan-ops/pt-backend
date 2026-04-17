@@ -1,0 +1,26 @@
+{
+    "type": "object",
+    "properties": {
+        "total": {
+            "type": "number"
+        },
+        "rewards": {
+            "type": "number"
+        },
+        "receipts": {
+            "type": "number"
+        },
+        "credits": {
+            "type": "number"
+        },
+        "charges": {
+            "type": "number"
+        },
+        "invoices": {
+            "type": "number"
+        },
+        "payments": {
+            "type": "number"
+        }
+    }
+}
